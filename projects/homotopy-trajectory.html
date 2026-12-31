@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación Global por Homotopía y Reeds-Shepp | Yuban Martinez</title>
+    <meta name="description" content="Planificador global para robots tipo carro: continuación homotópica en SE(2) y curvas de Reeds-Shepp, comparado con seis planificadores de OMPL.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">YM</span>
+                <span class="brand-name">Yuban Martinez</span>
+            </a>
+
+            <nav class="header-right">
+                <ul class="header-nav" id="header-nav">
+                    <li><a href="../index.html#perfil"><span data-lang-content="es">Perfil</span><span data-lang-content="en">Profile</span></a></li>
+                    <li><a href="../index.html#experiencia"><span data-lang-content="es">Experiencia</span><span data-lang-content="en">Experience</span></a></li>
+                    <li><a href="../index.html#proyectos"><span data-lang-content="es">Proyectos</span><span data-lang-content="en">Projects</span></a></li>
+                    <li><a href="../index.html#reconocimientos"><span data-lang-content="es">Reconocimientos</span><span data-lang-content="en">Recognition</span></a></li>
+                    <li><a href="../index.html#contacto"><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></a></li>
+                </ul>
+
+                <div class="controls">
+                    <div class="header-left">
+                        <a href="https://github.com/YubanMV" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a class="cv-link-dynamic" data-base="../" href="../assets/docs/cv-es.pdf" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-alt"></i></a>
+                        <a href="mailto:yuban.vasquez@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <div class="language-switch">
+                        <button id="btn-es" class="language-btn">ES</button>
+                        <button id="btn-en" class="language-btn">EN</button>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-switch-button" aria-label="Cambiar tema">
+                        <span class="slider"><i id="theme-icon" class="fas fa-sun"></i></span>
+                    </button>
+
+                    <button id="nav-toggle" class="nav-toggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+<section class="project-hero">
+<div class="wrap">
+<a href="../index.html#proyectos" class="back-link"><i class="fas fa-arrow-left"></i><span data-lang-content="es">Volver a proyectos</span><span data-lang-content="en">Back to projects</span></a>
+<div style="margin-top:1.4rem;">
+<span class="status-pill status-published" data-lang-content="es">Tesis de maestría · artículo publicado</span>
+<span class="status-pill status-published" data-lang-content="en">M.Sc. thesis · published article</span>
+</div>
+<h1 data-lang-content="es">Planificación Global por Homotopía y Reeds-Shepp para Robots Tipo Carro</h1>
+<h1 data-lang-content="en">Global Planning with Homotopy and Reeds-Shepp for Car-like Robots</h1>
+<p class="lede" data-lang-content="es">Un planificador que calcula el camino completo antes de moverse: deforma un problema trivial hasta convertirlo en el problema real, sigue esa solución en <em>(x, y, θ)</em> y la vuelve ejecutable con curvas de Reeds-Shepp. No discretiza ni muestrea el espacio de configuraciones para encontrar la ruta.</p>
+<p class="lede" data-lang-content="en">A planner that computes the whole path before moving: it deforms a trivial problem into the real one, follows that solution in <em>(x, y, θ)</em>, and makes it executable with Reeds-Shepp curves. It finds the route without discretizing or sampling the configuration space.</p>
+<div class="tag-row"><span class="tag">SE(2)</span><span class="tag">Reeds-Shepp</span><span class="tag">C++</span><span class="tag">GiNaC</span><span class="tag">CasADi</span><span class="tag">OMPL</span></div>
+<div class="project-meta">
+<div>
+<span class="meta-label" data-lang-content="es">Rol</span>
+<span class="meta-label" data-lang-content="en">Role</span>
+<span class="meta-value" data-lang-content="es">Tesis de maestría, CIMAT</span>
+<span class="meta-value" data-lang-content="en">M.Sc. thesis, CIMAT</span>
+</div>
+<div>
+<span class="meta-label" data-lang-content="es">Periodo</span>
+<span class="meta-label" data-lang-content="en">Period</span>
+<span class="meta-value" data-lang-content="es">2024 – 2026</span>
+<span class="meta-value" data-lang-content="en">2024 – 2026</span>
+</div>
+<div>
+<span class="meta-label" data-lang-content="es">Publicación (primera versión)</span>
+<span class="meta-label" data-lang-content="en">Publication (first version)</span>
+<span class="meta-value" data-lang-content="es">Computación y Sistemas, IPN, vol. 30, no. 3 (2026)</span>
+<span class="meta-value" data-lang-content="en">Computación y Sistemas, IPN, vol. 30, no. 3 (2026)</span>
+</div>
+</div>
+</div>
+</section>
+
+<div class="project-body wrap">
+<div>
+<h2 data-lang-content="es">Del inicio a la meta en tres etapas</h2>
+<h2 data-lang-content="en">From start to goal in three stages</h2>
+<p data-lang-content="es"><strong>1. Continuación homotópica:</strong> encuentra una curva de poses que rodea los obstáculos. <strong>2. Reeds-Shepp:</strong> une esas poses con arcos y rectas que un carro sí puede seguir. <strong>3. Atajos:</strong> recorta lo que sobra.</p>
+<p data-lang-content="en"><strong>1. Homotopy continuation</strong> finds a curve of poses around the obstacles. <strong>2. Reeds-Shepp</strong> joins those poses with arcs and straight lines a car can follow. <strong>3. Shortcuts</strong> trim what is left over.</p>
+<div class="figure-block">
+<div class="figure-light" data-lang-content="es"><img src="../assets/projects/HPPM/tesis/etapas-mapa1-es.png" alt="Las tres etapas del planificador en el Mapa 1" loading="lazy"></div>
+<div class="figure-light" data-lang-content="en"><img src="../assets/projects/HPPM/tesis/etapas-mapa1-en.png" alt="The three stages of the planner on Map 1" loading="lazy"></div>
+<p class="figure-caption" data-lang-content="es">Las tres etapas en el Mapa 1: la curva de homotopía, su versión ejecutable y el camino final.</p>
+<p class="figure-caption" data-lang-content="en">The three stages on Map 1: the homotopy curve, its executable version, and the final path.</p>
+</div>
+<div class="fact-row">
+<div class="fact"><div class="fact-num">100 %</div><p data-lang-content="es">de 150 corridas resueltas (50 por mapa)</p>
+<p data-lang-content="en">of 150 runs solved (50 per map)</p>
+</div>
+<div class="fact"><div class="fact-num">18–31 %</div><p data-lang-content="es">más corto que el camino más corto de los seis de OMPL en cada mapa</p>
+<p data-lang-content="en">shorter than the shortest of the six OMPL planners on each map</p>
+</div>
+<div class="fact"><div class="fact-num">1–4 ms</div><p data-lang-content="es">tarda la homotopía; el planificador completo, 48–66 ms</p>
+<p data-lang-content="en">for the homotopy; 48–66 ms for the whole planner</p>
+</div>
+</div>
+<div class="video-card video-block">
+<div class="video-frame-wrap" data-lang-content="es">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/deformacion-es.jpg">
+<source src="../assets/projects/HPPM/tesis/deformacion-es.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-frame-wrap" data-lang-content="en">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/deformacion-en.jpg">
+<source src="../assets/projects/HPPM/tesis/deformacion-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">La idea, sin obstáculos</p>
+<p class="video-label" data-lang-content="en">The idea, without obstacles</p>
+<p data-lang-content="es">La meta es el cruce de dos rectas. Al mover λ de 0 a 1, las rectas se trasladan y su cruce viaja del inicio a la meta: ese rastro es el camino.</p>
+<p data-lang-content="en">The goal is where two lines cross. As λ goes from 0 to 1 the lines shift and their crossing travels from start to goal: that trace is the path.</p>
+</div>
+</div>
+</div>
+
+            <div>
+                <h2 data-lang-content="es">De obstáculos circulares a un chasis con forma</h2>
+                <h2 data-lang-content="en">From circular obstacles to a shaped chassis</h2>
+
+                <p data-lang-content="es">
+                    Los métodos de continuación homotópica embeben el sistema de ecuaciones objetivo en una familia de
+                    sistemas parametrizados por <em>λ ∈ [0, 1]</em>, que en <em>λ = 0</em> tiene una solución trivial
+                    conocida y en <em>λ = 1</em> coincide con el sistema original. Trabajos previos (HPPM / EHPPM)
+                    aplicaron esta idea a robots puntuales holonómicos en un espacio 2-D, codificando obstáculos circulares
+                    como singularidades algebraicas del campo: la curva de homotopía los rodea por construcción, sin los mínimos locales de los campos potenciales clásicos.
+                </p>
+                <p data-lang-content="en">
+                    Homotopy continuation methods embed the target system of equations into a family of systems
+                    parameterized by <em>λ ∈ [0, 1]</em>, which has a known trivial solution at <em>λ = 0</em> and matches
+                    the original system at <em>λ = 1</em>. Prior work (HPPM / EHPPM) applied this idea to holonomic point
+                    robots in a 2-D workspace, encoding circular obstacles as algebraic singularities of the field: the
+                    homotopy curve routes around them by construction, without the local minima of classical potential-field methods.
+                </p>
+
+                <div class="figure-block figure-pair">
+                    <div>
+                        <img src="../assets/projects/HPPM/img1.png" alt="Camino generado por el método base en un espacio 2D con obstáculos circulares, variante 1">
+                    </div>
+                    <div>
+                        <img src="../assets/projects/HPPM/img2.png" alt="Camino generado por el método base en un espacio 2D con obstáculos circulares, variante 2">
+                    </div>
+                    <div>
+                        <img src="../assets/projects/HPPM/img3.png" alt="Camino generado por el método base en un espacio 2D con obstáculos circulares, variante 3">
+                    </div>
+                </div>
+                <p class="figure-caption" data-lang-content="es">Punto de partida: el método base (2-D, robot puntual) rodea obstáculos circulares con distintas rectas guía, sin quedar atrapado en mínimos locales.</p>
+                <p class="figure-caption" data-lang-content="en">Starting point: the baseline method (2-D, point robot) routes around circular obstacles under different guide lines, without getting trapped in local minima.</p>
+
+                <p data-lang-content="es">
+                    Mi contribución extiende este marco a robots tipo carro, con restricciones cinemáticas no holonómicas y
+                    un chasis de forma finita. En vez de planear en el espacio 2-D y asignar orientaciones después, formulo
+                    el sistema homotópico directamente en el espacio de configuraciones tridimensional <em>SE(2)</em>,
+                    resolviendo posición y orientación de manera simultánea. En la primera versión, el chasis se aproxima con 7 puntos
+                    de referencia que cubren las esquinas y puntos medios clave, cada uno contribuyendo un término de
+                    repulsión dependiente de la orientación. Los obstáculos —polígonos convexos— se codifican con funciones
+                    de barrera exactas, y una función guía con asignación automática de signo determina de qué lado pasa el
+                    vehículo cada obstáculo, eliminando el ajuste manual de pesos por obstáculo de los métodos anteriores.
+                </p>
+                <p data-lang-content="en">
+                    My contribution extends this framework to car-like robots, with nonholonomic kinematic constraints and
+                    a finite-shape chassis. Rather than planning in 2-D and assigning headings afterward, I formulate the
+                    homotopy system directly in the three-dimensional configuration space <em>SE(2)</em>, solving position
+                    and orientation simultaneously. In the first version, the chassis is approximated by 7 reference points covering the
+                    corners and key midpoints, each contributing an orientation-dependent repulsion term. Obstacles —convex
+                    polygons— are encoded with exact barrier functions, and a guide function with automatic sign assignment
+                    determines which side the vehicle passes each obstacle on, removing the manual per-obstacle weight
+                    tuning of prior methods.
+                </p>
+
+                <div class="figure-block">
+                    <img src="../assets/projects/HPPM/se2-footprint-slide.jpeg" alt="Diapositiva de MEXCIR explicando el modelo de footprint de 7 puntos">
+                    <p class="figure-caption" data-lang-content="es">De mi ponencia en MEXCIR: los 7 puntos de control del footprint (delanteros, medios, traseros) y cómo se evalúa la repulsión en cada uno.</p>
+                    <p class="figure-caption" data-lang-content="en">From my MEXCIR talk: the footprint's 7 control points (front, mid, rear) and how repulsion is evaluated at each one.</p>
+                </div>
+
+                <p data-lang-content="es">
+                    Un algoritmo de rastreo esférico (Spherical Tracking Algorithm) sigue la curva de homotopía en el
+                    espacio <em>(x, y, θ, λ)</em> mediante un esquema predictor-corrector implementado en C++, resolviendo
+                    instancias completas en el orden de milisegundos. La secuencia discreta de configuraciones resultante se
+                    conecta con curvas de Reeds-Shepp —que garantizan la cota de curvatura del vehículo en cada punto— y se
+                    optimiza con un recorte aleatorizado que reduce la longitud total de la trayectoria preservando la
+                    factibilidad cinemática.
+                </p>
+                <p data-lang-content="en">
+                    A Spherical Tracking Algorithm follows the homotopy curve in <em>(x, y, θ, λ)</em> space through a
+                    predictor–corrector scheme implemented in C++, solving full instances on a millisecond scale. The
+                    resulting discrete configuration sequence is connected with Reeds-Shepp curves — which enforce the
+                    vehicle's curvature bound at every point — and refined with a randomized shortcutting pass that reduces
+                    total path length while preserving kinematic feasibility.
+                </p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Cómo se arma el sistema: las tres ecuaciones</h2>
+                <h2 data-lang-content="en">How the system is built: the three equations</h2>
+
+                <p data-lang-content="es">
+                    El sistema objetivo tiene una ecuación por cada grado de libertad de la pose <em>(x, y, θ)</em>:
+                </p>
+                <p data-lang-content="en">
+                    The target system has one equation per degree of freedom of the pose <em>(x, y, θ)</em>:
+                </p>
+
+                <div class="highlight-box">
+                    <span data-lang-content="es">
+                        <em>f₁(x, y) = L₁(x, y) = 0</em><br>
+                        <em>f₂(x, y, θ) = L₂(x, y) + R(x, y, θ) − R_meta = 0</em><br>
+                        <em>f₃(θ) = </em>ecuación de orientación — dos versiones distintas, ver la siguiente sección
+                    </span>
+                    <span data-lang-content="en">
+                        <em>f₁(x, y) = L₁(x, y) = 0</em><br>
+                        <em>f₂(x, y, θ) = L₂(x, y) + R(x, y, θ) − R_goal = 0</em><br>
+                        <em>f₃(θ) = </em>orientation equation — two different versions, see the next section
+                    </span>
+                </div>
+
+                <p data-lang-content="es">
+                    <em>L₁</em> y <em>L₂</em> son dos rectas que se cruzan únicamente en la meta —heredadas del método
+                    base de la sección anterior— y actúan como atractor: su intersección es exactamente la
+                    configuración objetivo. La repulsión de los obstáculos <em>R(x, y, θ)</em> se suma directamente
+                    dentro de <em>f₂</em>, no como un término aparte: el mismo sistema que atrae hacia la meta es el
+                    que se deforma para rodear los obstáculos. La constante <em>R_meta</em> normaliza el campo para
+                    que <em>f₂</em> siga siendo exactamente cero en la meta.
+                </p>
+                <p data-lang-content="en">
+                    <em>L₁</em> and <em>L₂</em> are two lines that intersect only at the goal —inherited from the
+                    baseline method in the previous section— and act as the attractor: their intersection is exactly
+                    the goal configuration. Obstacle repulsion <em>R(x, y, θ)</em> is added directly inside
+                    <em>f₂</em>, not as a separate term: the same system that attracts toward the goal is the one
+                    that deforms around obstacles. The constant <em>R_goal</em> normalizes the field so that
+                    <em>f₂</em> stays exactly zero at the goal.
+                </p>
+                <p data-lang-content="es">
+                    <em>f₃</em> es la ecuación que le falta al robot puntual del método base: fija el tercer grado de
+                    libertad, la orientación. Sin ella, el conjunto de soluciones sería una superficie con
+                    <em>θ</em> libre, no una curva —el vehículo detenido podría anular el residuo simplemente
+                    girando sobre su propio eje—. Cómo se define <em>f₃</em> es precisamente lo que distingue el
+                    primer enfoque del segundo.
+                </p>
+                <p data-lang-content="en">
+                    <em>f₃</em> is the equation the baseline point robot is missing: it fixes the third degree of
+                    freedom, the orientation. Without it, the solution set would be a surface with <em>θ</em> free,
+                    not a curve —a stationary vehicle could zero out the residual just by rotating in place. How
+                    <em>f₃</em> is defined is precisely what distinguishes the first approach from the second.
+                </p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Primer enfoque vs. segundo enfoque: cómo evolucionó</h2>
+                <h2 data-lang-content="en">First approach vs. second approach: how it evolved</h2>
+
+                <p data-lang-content="es">
+                    La extensión anterior deja dos decisiones abiertas: cómo se prueba el cuerpo del vehículo contra
+                    los obstáculos, y cómo <em>f₃</em> prescribe el rumbo. Pasé por dos formulaciones sucesivas. La
+                    <strong>primera</strong> —la que está publicada en el artículo— usa un footprint discreto de
+                    puntos y fija el rumbo directamente hacia la meta; fue suficiente para correr la primera tanda de
+                    comparaciones y enviar el artículo, pero ni garantiza un cuerpo libre de colisiones ni produce un
+                    rumbo acoplado a la geometría. La <strong>segunda</strong> —la de la tesis—
+                    reemplaza el footprint discreto por un modelo continuo de función de soporte y acopla el rumbo a
+                    la dirección local de avance, lo que elimina los huecos de colisión y hace mucho más fácil el
+                    post-procesamiento Reeds-Shepp.
+                </p>
+                <p data-lang-content="en">
+                    The extension above leaves two open decisions: how the vehicle body is tested against obstacles,
+                    and how <em>f₃</em> prescribes the heading. This work went through two successive formulations.
+                    The <strong>first</strong> —the one published in the article— uses a discrete multi-point
+                    footprint and fixes the heading directly toward the goal; it was enough to run the first round of
+                    comparisons and submit the article, but it neither guarantees a collision-free body nor produces
+                    a heading coupled to the geometry. The <strong>second</strong> —the one in the thesis— replaces the discrete footprint with a continuous support-function model and couples the
+                    heading to the local direction of travel, which removes the collision gaps and makes the
+                    Reeds-Shepp post-processing substantially easier.
+                </p>
+
+                <div class="table-scroll">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                <th><span data-lang-content="es">Primer enfoque (publicado)</span><span data-lang-content="en">First approach (published)</span></th>
+                                <th><span data-lang-content="es">Segundo enfoque (tesis)</span><span data-lang-content="en">Second approach (thesis)</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span data-lang-content="es">Footprint</span><span data-lang-content="en">Footprint</span></td>
+                                <td><span data-lang-content="es">7 puntos discretos fijos al chasis</span><span data-lang-content="en">7 discrete points fixed to the chassis</span></td>
+                                <td><span data-lang-content="es">Función de soporte continua sobre todo el rectángulo del vehículo</span><span data-lang-content="en">Continuous support function over the entire vehicle rectangle</span></td>
+                            </tr>
+                            <tr>
+                                <td>f₃</td>
+                                <td><span data-lang-content="es">Interpolación lineal hacia el rumbo meta, fija de antemano</span><span data-lang-content="en">Linear interpolation toward the goal heading, fixed in advance</span></td>
+                                <td><span data-lang-content="es">Acoplada a la tangente local del camino, con compuertas suaves en arranque y meta</span><span data-lang-content="en">Coupled to the path's local tangent, with smooth gates at both start and goal</span></td>
+                            </tr>
+                            <tr>
+                                <td><span data-lang-content="es">Cobertura de colisión</span><span data-lang-content="en">Collision coverage</span></td>
+                                <td><span data-lang-content="es">Huecos entre puntos: un costado del chasis puede chocar sin ser detectado</span><span data-lang-content="en">Gaps between points: a side of the chassis can collide undetected</span></td>
+                                <td><span data-lang-content="es">Sin huecos: cualquier punto del cuerpo que se acerque activa la barrera</span><span data-lang-content="en">No gaps: any point of the body approaching an obstacle triggers the barrier</span></td>
+                            </tr>
+                            <tr>
+                                <td><span data-lang-content="es">Costo por obstáculo</span><span data-lang-content="en">Cost per obstacle</span></td>
+                                <td>7 × N<sub>obs</sub></td>
+                                <td>N<sub>obs</sub> <span data-lang-content="es">(expresión cerrada)</span><span data-lang-content="en">(closed-form)</span></td>
+                            </tr>
+                            <tr>
+                                <td><span data-lang-content="es">Post-procesamiento RS</span><span data-lang-content="en">RS post-processing</span></td>
+                                <td><span data-lang-content="es">Rumbo desalineado del camino → conexiones más largas, más recursión</span><span data-lang-content="en">Heading misaligned with the path → longer connections, more recursion</span></td>
+                                <td><span data-lang-content="es">Rumbo ya sigue el avance → conexiones cortas, poca recursión</span><span data-lang-content="en">Heading already follows travel → short connections, little recursion</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p data-lang-content="es">
+                    Concretamente, el primer enfoque fija <em>θ(λ) = θ_meta + (1−λ)(θ₀ − θ_meta)</em>: el rumbo
+                    interpola linealmente en <em>λ</em>, sin importar la forma del camino ni los obstáculos que
+                    esquiva. El segundo enfoque reemplaza eso con <em>f₃ = sin(θ − θ_target)</em>, donde
+                    <em>θ_target</em> se construye a partir de la tangente local del camino y se mezcla suavemente
+                    con el rumbo meta cerca del destino —lejos de la meta el chasis apunta hacia donde avanza; cerca
+                    de ella, gira hacia la orientación de llegada—. El mismo mecanismo se espeja en el arranque para
+                    eliminar una deriva sistemática de orientación que, si no se corrige, sesga el rumbo a lo largo
+                    de toda la curva.
+                </p>
+                <p data-lang-content="en">
+                    Concretely, the first approach fixes <em>θ(λ) = θ_goal + (1−λ)(θ₀ − θ_goal)</em>: the heading
+                    interpolates linearly in <em>λ</em>, regardless of the path's shape or the obstacles it avoids.
+                    The second approach replaces that with <em>f₃ = sin(θ − θ_target)</em>, where
+                    <em>θ_target</em> is built from the path's local tangent and smoothly blends into the goal
+                    heading near the destination —far from the goal the chassis points where it's heading; near it,
+                    it rotates into the arrival orientation. The same mechanism is mirrored at the start to remove a
+                    systematic orientation drift that, left uncorrected, biases the heading along the entire curve.
+                </p>
+            <div class="video-grid">
+<div class="video-card video-block">
+<div class="video-frame-wrap" data-lang-content="es">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/funcion-soporte-es.jpg">
+<source src="../assets/projects/HPPM/tesis/funcion-soporte-es.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-frame-wrap" data-lang-content="en">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/funcion-soporte-en.jpg">
+<source src="../assets/projects/HPPM/tesis/funcion-soporte-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">Función soporte</p>
+<p class="video-label" data-lang-content="en">Support function</p>
+<p data-lang-content="es">Cada arista del obstáculo se desplaza lo que el chasis sobresale hacia ella para el rumbo actual. Así se cubre el cuerpo completo, no una muestra de puntos.</p>
+<p data-lang-content="en">Each obstacle edge is shifted by how far the chassis reaches toward it at the current heading. This covers the whole body, not a sample of points.</p>
+</div>
+</div>
+<div class="video-card video-block">
+<div class="video-frame-wrap" data-lang-content="es">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/espacio-config-es.jpg">
+<source src="../assets/projects/HPPM/tesis/espacio-config-es.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-frame-wrap" data-lang-content="en">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/espacio-config-en.jpg">
+<source src="../assets/projects/HPPM/tesis/espacio-config-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">El camino en (x, y, θ)</p>
+<p class="video-label" data-lang-content="en">The path in (x, y, θ)</p>
+<p data-lang-content="es">A la izquierda, los obstáculos inflados según el rumbo; a la derecha, esos mismos obstáculos como sólidos y el camino que pasa entre ellos.</p>
+<p data-lang-content="en">Left: obstacles inflated for the current heading. Right: the same obstacles as solids, and the path that runs between them.</p>
+</div>
+</div>
+</div>
+<p data-lang-content="es">El cambio se nota al crecer el vehículo. Con el carro de los experimentos y antes de cualquier post-procesamiento, el primer enfoque da un camino válido en uno de los tres mapas; el segundo, en los tres. Hacen falta los dos cambios a la vez: con solo la función soporte, o solo el rumbo acoplado, el Mapa 2 sigue chocando.</p>
+<p data-lang-content="en">The difference shows as the vehicle grows. With the vehicle of the experiments, and before any post-processing, the first approach returns a valid path on one of the three maps; the second, on all three. Both changes are needed: with only the support function, or only the coupled heading, Map 2 still collides.</p>
+<div class="figure-block">
+<div class="figure-light" data-lang-content="es"><img src="../assets/projects/HPPM/tesis/enfoques-es.png" alt="Caminos del método exacto y de los dos enfoques en los tres mapas" loading="lazy"></div>
+<div class="figure-light" data-lang-content="en"><img src="../assets/projects/HPPM/tesis/enfoques-en.png" alt="Paths of the exact method and of both approaches on the three maps" loading="lazy"></div>
+<p class="figure-caption" data-lang-content="es">Caminos sin post-procesar. Arriba, el método exacto de Avnaim–Boissonnat; en medio, el primer enfoque (en rojo, los choques); abajo, el segundo.</p>
+<p class="figure-caption" data-lang-content="en">Paths before post-processing. Top: the exact Avnaim–Boissonnat method. Middle: the first approach (collisions in red). Bottom: the second.</p>
+</div>
+</div>
+            <div>
+                <h2 data-lang-content="es">De la curva geométrica a una trayectoria ejecutable (Laumond)</h2>
+                <h2 data-lang-content="en">From geometric curve to executable trajectory (Laumond)</h2>
+
+                <p data-lang-content="es">
+                    La curva de homotopía es geométricamente válida —libre de colisiones— pero todavía no es algo que
+                    un carro pueda ejecutar: nada en la deformación impide que dos configuraciones consecutivas
+                    requieran un desplazamiento lateral, que un vehículo real no puede hacer. El post-procesamiento
+                    convierte esa secuencia en una trayectoria cinemáticamente factible con el método de conexión
+                    recursiva de Laumond et al.: cada par de configuraciones consecutivas se conecta con la curva de
+                    Reeds-Shepp más corta entre ellas; si esa conexión colisiona con algún obstáculo, se inserta una
+                    configuración intermedia y las dos mitades se reconectan recursivamente, hasta que cada tramo
+                    queda libre de colisiones.
+                </p>
+                <p data-lang-content="en">
+                    The homotopy curve is geometrically valid —collision-free— but it still isn't something a car can
+                    execute: nothing in the deformation prevents two consecutive configurations from requiring a
+                    lateral displacement, which a real vehicle cannot perform. The post-processing stage turns that
+                    sequence into a kinematically feasible trajectory using the recursive connection method of
+                    Laumond et al.: each pair of consecutive configurations is connected with the shortest Reeds-Shepp
+                    curve between them; if that connection collides with an obstacle, an intermediate configuration is
+                    inserted and the two halves are reconnected recursively, until every segment is collision-free.
+                </p>
+                <p data-lang-content="es">
+                    Dos extensiones mejoran el resultado. Una pasada de <strong>recorte aleatorizado</strong> toma
+                    pares de configuraciones a lo largo de la trayectoria y, si conectarlas directamente con una sola
+                    curva de Reeds-Shepp es más corto y sigue libre de colisiones, reemplaza el tramo intermedio —
+                    reduciendo la longitud total de forma monótona. Esa misma optimización también corre como
+                    <strong>pre-procesamiento</strong> sobre la secuencia cruda, antes de la conexión recursiva, para
+                    probar si una trayectoria mucho más simple ya conecta el arranque con la meta.
+                </p>
+                <p data-lang-content="en">
+                    Two extensions improve the result. A <strong>randomized shortcutting</strong> pass samples pairs
+                    of configurations along the trajectory and, if connecting them directly with a single Reeds-Shepp
+                    curve is shorter and still collision-free, replaces the intermediate segment — monotonically
+                    reducing total length. That same optimization is also run as a <strong>pre-processing</strong>
+                    step on the raw sequence, before the recursive connection, to test whether a much simpler
+                    trajectory already connects start and goal.
+                </p>
+                <p data-lang-content="es">
+                    Por qué importa el segundo enfoque aquí: como su rumbo ya sigue la dirección de avance en vez de
+                    interpolar linealmente hacia la meta, las conexiones locales entre configuraciones consecutivas
+                    son cortas y casi nunca necesitan recursión profunda — el pago práctico de acoplar la orientación
+                    a la geometría desde el principio.
+                </p>
+                <p data-lang-content="en">
+                    Why the second approach matters here: since its heading already follows the direction of travel
+                    instead of linearly interpolating toward the goal, local connections between consecutive
+                    configurations are short and rarely need deep recursion — the practical payoff of coupling
+                    orientation to geometry from the start.
+                </p>
+            <div class="video-grid">
+<div class="video-card video-block">
+<div class="video-frame-wrap" data-lang-content="es">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/laumond-es.jpg">
+<source src="../assets/projects/HPPM/tesis/laumond-es.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-frame-wrap" data-lang-content="en">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/laumond-en.jpg">
+<source src="../assets/projects/HPPM/tesis/laumond-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">Conexión recursiva</p>
+<p class="video-label" data-lang-content="en">Recursive connection</p>
+<p data-lang-content="es">Se prueba la curva de Reeds-Shepp directa; si choca, se toma un punto intermedio de la guía y se repite en cada mitad.</p>
+<p data-lang-content="en">The direct Reeds-Shepp curve is tried first; if it collides, a midpoint of the guide is inserted and each half is solved again.</p>
+</div>
+</div>
+<div class="video-card video-block">
+<div class="video-frame-wrap" data-lang-content="es">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/atajos-es.jpg">
+<source src="../assets/projects/HPPM/tesis/atajos-es.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-frame-wrap" data-lang-content="en">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/HPPM/tesis/atajos-en.jpg">
+<source src="../assets/projects/HPPM/tesis/atajos-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">Optimización por atajos</p>
+<p class="video-label" data-lang-content="en">Shortcut optimization</p>
+<p data-lang-content="es">Se eligen dos poses al azar y se reemplaza el tramo si la curva directa es más corta y no choca.</p>
+<p data-lang-content="en">Two poses are picked at random, and the segment between them is replaced if the direct curve is shorter and collision-free.</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h2 data-lang-content="es">Resultados de la tesis</h2>
+<h2 data-lang-content="en">Thesis results</h2>
+<p data-lang-content="es">Comparé el planificador con seis de OMPL, todos con el mismo vehículo, el mismo espacio Reeds-Shepp y el mismo verificador de colisiones. A cada uno le di el doble del tiempo que usa el mío. Son 50 corridas por método y mapa.</p>
+<p data-lang-content="en">I compared the planner with six from OMPL, all using the same vehicle, the same Reeds-Shepp space and the same collision checker. Each of them got twice the time mine uses, with 50 runs per method and map.</p>
+<div class="figure-block">
+<div class="figure-light" data-lang-content="es"><img src="../assets/projects/HPPM/tesis/mapas-es.png" alt="Los tres mapas de prueba" loading="lazy"></div>
+<div class="figure-light" data-lang-content="en"><img src="../assets/projects/HPPM/tesis/mapas-en.png" alt="The three test maps" loading="lazy"></div>
+<p class="figure-caption" data-lang-content="es">Mapa 1: corredor con bloques. Mapa 2: recinto cerrado con pasillos angostos. Mapa 3: cuadrícula de calles con un cajón de estacionamiento como meta.</p>
+<p class="figure-caption" data-lang-content="en">Map 1: corridor with blocks. Map 2: walled enclosure with narrow lanes. Map 3: street grid with a parking slot as the goal.</p>
+</div>
+<div class="table-scroll">
+<table class="results-table">
+<thead><tr><th><span data-lang-content="es">Método</span><span data-lang-content="en">Method</span></th><th><span data-lang-content="es">Mapa 1: éxito</span><span data-lang-content="en">Map 1: success</span></th><th><span data-lang-content="es">longitud</span><span data-lang-content="en">length</span></th><th><span data-lang-content="es">Mapa 2: éxito</span><span data-lang-content="en">Map 2: success</span></th><th><span data-lang-content="es">longitud</span><span data-lang-content="en">length</span></th><th><span data-lang-content="es">Mapa 3: éxito</span><span data-lang-content="en">Map 3: success</span></th><th><span data-lang-content="es">longitud</span><span data-lang-content="en">length</span></th></tr></thead>
+<tbody>
+<tr class="row-highlight"><td><span data-lang-content="es">Homotopía + Reeds-Shepp</span><span data-lang-content="en">Homotopy + Reeds-Shepp</span></td><td>100 %</td><td>1499</td><td>100 %</td><td>1023</td><td>100 %</td><td>1611</td></tr>
+<tr><td>RRTConnect</td><td>98 %</td><td>2279</td><td>84 %</td><td>1683</td><td>64 %</td><td>2696</td></tr>
+<tr><td>RRT</td><td>2 %</td><td>1833</td><td>54 %</td><td>1718</td><td>12 %</td><td>2839</td></tr>
+<tr><td>PRM</td><td>0 %</td><td>—</td><td>2 %</td><td>1482</td><td>10 %</td><td>2262</td></tr>
+<tr><td>EST</td><td>0 %</td><td>—</td><td>12 %</td><td>1926</td><td>0 %</td><td>—</td></tr>
+<tr><td>KPIECE</td><td>0 %</td><td>—</td><td>40 %</td><td>2613</td><td>2 %</td><td>5458</td></tr>
+<tr><td>LBKPIECE</td><td>40 %</td><td>8705</td><td>0 %</td><td>—</td><td>32 %</td><td>8195</td></tr>
+</tbody>
+</table>
+</div>
+<p class="figure-caption" data-lang-content="es">Éxito: corridas cuyo camino llega a la meta y pasa la verificación de colisión. Longitud: media de esos caminos, en unidades del mapa.</p>
+<p class="figure-caption" data-lang-content="en">Success: runs whose path reaches the goal and passes the collision check. Length: mean over those paths, in map units.</p>
+<div class="figure-block">
+<div class="figure-light" data-lang-content="es"><img src="../assets/projects/HPPM/tesis/mapa3-vs-muestreo-es.png" alt="Caminos de cada método en el Mapa 3" loading="lazy"></div>
+<div class="figure-light" data-lang-content="en"><img src="../assets/projects/HPPM/tesis/mapa3-vs-muestreo-en.png" alt="Paths of each method on Map 3" loading="lazy"></div>
+<p class="figure-caption" data-lang-content="es">Mapa 3: los planificadores por muestreo rodean la cuadrícula; la homotopía pasa entre los bloques y entra al cajón.</p>
+<p class="figure-caption" data-lang-content="en">Map 3: the sampling-based planners go around the grid; the homotopy passes between the blocks and enters the slot.</p>
+</div>
+<p data-lang-content="es">También lo comparé con el método exacto de Avnaim, Boissonnat y Faverjon, que construye todo el espacio de configuraciones. Para una sola consulta, la continuación responde entre 267 y 1189 veces más rápido. A cambio, el método exacto puede decidir si existe un camino y el mío no.</p>
+<p data-lang-content="en">I also compared it with the exact method of Avnaim, Boissonnat and Faverjon, which builds the whole configuration space. For a single query, the continuation answers between 267 and 1189 times faster. In exchange, the exact method can decide whether a path exists, and mine cannot.</p>
+</div>
+
+<div>
+<h2 data-lang-content="es">Qué falta</h2>
+<h2 data-lang-content="en">What is missing</h2>
+<ul>
+<li data-lang-content="es"><strong>Completitud:</strong> no está demostrado que el método encuentre un camino siempre que exista uno.</li>
+<li data-lang-content="en"><strong>Completeness:</strong> there is no proof that the method finds a path whenever one exists.</li>
+<li data-lang-content="es"><strong>De qué lado pasar:</strong> la regla que elige el lado de cada obstáculo puede fallar si el vehículo primero tiene que alejarse de la meta; en esos casos se asigna a mano.</li>
+<li data-lang-content="en"><strong>Which side to take:</strong> the rule that picks the side of each obstacle can fail when the vehicle must first move away from the goal; the side is then set by hand.</li>
+<li data-lang-content="es"><strong>Esquinas:</strong> la función soporte infla de más los vértices de los obstáculos y puede cerrar un paso muy justo.</li>
+<li data-lang-content="en"><strong>Corners:</strong> the support function over-inflates obstacle vertices and may close a very tight passage.</li>
+</ul>
+</div>
+
+<div>
+<h2 data-lang-content="es">Cómo empezó: la versión publicada</h2>
+<h2 data-lang-content="en">Where it started: the published version</h2>
+<p data-lang-content="es">El artículo en Computación y Sistemas presenta el primer enfoque, con el footprint de 7 puntos. Usa otros mapas, un vehículo más chico y 20 corridas por método, así que sus cifras no se comparan directamente con las de la tesis. También lo presenté como ponencia en MEXCIR 2026, en Zacatecas.</p>
+<p data-lang-content="en">The article in Computación y Sistemas presents the first approach, with the 7-point footprint. It uses different maps, a smaller vehicle and 20 runs per method, so its figures are not directly comparable with those of the thesis. I also presented it as a talk at MEXCIR 2026, in Zacatecas.</p>
+
+                <h3 data-lang-content="es">Aportaciones del artículo</h3>
+                <h3 data-lang-content="en">Contributions of the article</h3>
+                <ul class="contrib-list">
+                    <li data-lang-content="es"><strong>Planificación 3D en SE(2):</strong> posición y orientación se resuelven simultáneamente, no en etapas separadas.</li>
+                    <li data-lang-content="en"><strong>3-D planning in SE(2):</strong> position and orientation are solved simultaneously, not in separate stages.</li>
+
+                    <li data-lang-content="es"><strong>Modelo de colisión de cuerpo rígido:</strong> el footprint del vehículo se aproxima con 7 puntos de referencia orientados.</li>
+                    <li data-lang-content="en"><strong>Rigid-body collision model:</strong> the vehicle footprint is approximated with 7 oriented reference points.</li>
+
+                    <li data-lang-content="es"><strong>Barreras exactas para polígonos convexos:</strong> reemplazan las aproximaciones circulares o elipsoidales previas.</li>
+                    <li data-lang-content="en"><strong>Exact convex-polygon barriers:</strong> replace the circular or ellipsoidal approximations of prior work.</li>
+
+                    <li data-lang-content="es"><strong>Función guía con signo automático:</strong> sin ajuste manual de pesos de repulsión por obstáculo.</li>
+                    <li data-lang-content="en"><strong>Guide function with automatic sign:</strong> no manual per-obstacle repulsion weight tuning.</li>
+
+                    <li data-lang-content="es"><strong>Post-procesamiento y recorte:</strong> curvas de Reeds-Shepp más una pasada de recorte aleatorizado que acorta la trayectoria.</li>
+                    <li data-lang-content="en"><strong>Post-processing and shortcutting:</strong> Reeds-Shepp curves plus a randomized shortcutting pass that shortens the path.</li>
+                </ul>
+            
+                <h3 data-lang-content="es">Resultados del artículo</h3>
+                <h3 data-lang-content="en">Results of the article</h3>
+
+                <p data-lang-content="es">
+                    Comparé el primer enfoque (el publicado) contra seis planificadores de OMPL basados en muestreo
+                    (BSM — <em>based-sampling methods</em>): RRT, RRTConnect, PRM, KPIECE, LBKPIECE y EST, todos
+                    operando en el mismo espacio de configuración Reeds-Shepp y con el mismo radio de giro mínimo, en
+                    tres escenarios de dificultad creciente y 20 corridas independientes por planificador y escenario:
+                </p>
+                <p data-lang-content="en">
+                    I compared the first approach (the published one) against six sampling-based OMPL planners (BSM
+                    — <em>based-sampling methods</em>): RRT, RRTConnect, PRM, KPIECE, LBKPIECE, and EST, all operating
+                    in the same Reeds-Shepp configuration space with the same minimum turning radius, across three
+                    benchmark scenarios of increasing difficulty and 20 independent runs per planner per scenario:
+                </p>
+
+                <ul>
+                    <li data-lang-content="es"><strong>Escenario 1 — Evasión y estacionamiento:</strong> espacio de 1000×650 con 5 obstáculos convexos; el vehículo debe rodear un obstáculo y llegar a una posición y rumbo precisos, como estacionarse en un cajón.</li>
+                    <li data-lang-content="en"><strong>Scenario 1 — Avoidance & parking:</strong> a 1000×650 workspace with 5 convex obstacles; the vehicle must route around an obstacle and arrive at a precise position and heading, like parking in a bay.</li>
+
+                    <li data-lang-content="es"><strong>Escenario 2 — Corredor angosto:</strong> dos obstáculos rectangulares grandes forman un pasillo horizontal estrecho que el vehículo debe atravesar y luego girar 90° para llegar al rumbo meta.</li>
+                    <li data-lang-content="en"><strong>Scenario 2 — Narrow corridor:</strong> two large rectangular obstacles form a narrow horizontal corridor that the vehicle must traverse and then rotate 90° to reach the goal heading.</li>
+
+                    <li data-lang-content="es"><strong>Escenario 3 — Campo denso de obstáculos:</strong> espacio de 4000×4000 con 200 obstáculos pequeños distribuidos por todo el entorno.</li>
+                    <li data-lang-content="en"><strong>Scenario 3 — Dense obstacle field:</strong> a 4000×4000 workspace populated with 200 small obstacles distributed across the environment.</li>
+                </ul>
+
+                <div class="table-scroll">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th><span data-lang-content="es">Escenario</span><span data-lang-content="en">Scenario</span></th>
+                                <th><span data-lang-content="es">Métrica</span><span data-lang-content="en">Metric</span></th>
+                                <th>Ours (Opt)</th>
+                                <th>RRT</th>
+                                <th>RRTConnect</th>
+                                <th>PRM</th>
+                                <th>KPIECE</th>
+                                <th>LBKPIECE</th>
+                                <th>EST</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td rowspan="2">1</td><td><span data-lang-content="es">Long. (u)</span><span data-lang-content="en">Length (u)</span></td><td><strong>1104.49</strong></td><td>1477.17</td><td>1392.21</td><td>1329.54</td><td>6568.39</td><td>9155.70</td><td>2412.50</td></tr>
+                            <tr><td><span data-lang-content="es">Tiempo (ms)</span><span data-lang-content="en">Time (ms)</span></td><td><strong>42.41</strong></td><td>504.56</td><td>21.01</td><td>101.96</td><td>33.20</td><td>17.36</td><td>256.94</td></tr>
+                            <tr><td rowspan="2">2</td><td><span data-lang-content="es">Long. (u)</span><span data-lang-content="en">Length (u)</span></td><td><strong>982.50</strong></td><td>1145.09</td><td>1144.19</td><td>1103.15</td><td>5884.34</td><td>6737.68</td><td>2025.43</td></tr>
+                            <tr><td><span data-lang-content="es">Tiempo (ms)</span><span data-lang-content="en">Time (ms)</span></td><td><strong>30.85</strong></td><td>378.27</td><td>74.86</td><td>99.65</td><td>47.16</td><td>50.85</td><td>447.25</td></tr>
+                            <tr><td rowspan="2">3</td><td><span data-lang-content="es">Long. (u)</span><span data-lang-content="en">Length (u)</span></td><td><strong>4873.55</strong></td><td>5978.24</td><td>5337.93</td><td>5966.53</td><td>11246.70</td><td>39000.55</td><td>7485.20</td></tr>
+                            <tr><td><span data-lang-content="es">Tiempo (ms)</span><span data-lang-content="en">Time (ms)</span></td><td><strong>581.04</strong></td><td>1300.56</td><td>70.01</td><td>306.90</td><td>1242.09</td><td>902.30</td><td>1111.49</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="figure-caption" data-lang-content="es">Longitud de camino (Reeds-Shepp) y tiempo de cómputo, mediana sobre 20 corridas. Para el método propuesto, el tiempo es la suma de las etapas de homotopía, interpolación y optimización.</p>
+                <p class="figure-caption" data-lang-content="en">Path length (Reeds-Shepp) and computation time, median over 20 runs. For the proposed method, time is the sum of the homotopy, interpolation, and optimization stages.</p>
+
+                <div class="figure-block">
+                    <img src="../assets/projects/HPPM/scenario1-trajectories-comparison.png" alt="Comparación cualitativa de trayectorias del Escenario 1 contra seis planificadores por muestreo">
+                    <p class="figure-caption" data-lang-content="es">Escenario 1: la fila superior es el método propuesto (homotopía cruda, interpolada con Reeds-Shepp, optimizada); el resto son los seis planificadores BSM. El camino homotópico es visiblemente más directo — los planificadores de muestreo exploran grandes zonas del espacio libre antes de converger.</p>
+                    <p class="figure-caption" data-lang-content="en">Scenario 1: the top row is the proposed method (raw homotopy, Reeds-Shepp interpolated, optimized); the rest are the six BSM planners. The homotopic path is visibly more direct — the sampling-based planners explore large portions of free space before converging.</p>
+                </div>
+
+                <p data-lang-content="es">
+                    El método propuesto obtuvo el camino más corto en los tres escenarios, con 100% de tasa de éxito
+                    salvo por RRT (75–100% según el escenario). El corredor angosto —difícil para los planificadores
+                    de muestreo porque reduce la probabilidad de que una muestra caiga en la región factible— no
+                    afecta al método homotópico: las singularidades algebraicas dirigen la trayectoria a través del
+                    pasillo directamente, sin muestreo. En el campo denso de 200 obstáculos, la brecha se amplía aún
+                    más: LBKPIECE degrada a casi 8 veces la longitud del método propuesto. El costo computacional
+                    principal del enfoque homotópico son los pasos del corrector Newton-Raphson, que escalan con la
+                    complejidad del campo de repulsión y por tanto con el número de obstáculos.
+                </p>
+                <p data-lang-content="en">
+                    The proposed method achieved the shortest path in all three scenarios, with a 100% success rate
+                    except for RRT (75–100% depending on the scenario). The narrow corridor —difficult for
+                    sampling-based planners because it reduces the probability of a random sample landing in the
+                    feasible region— does not affect the homotopic method: the algebraic singularities route the
+                    trajectory through the passage directly, without sampling. In the dense field of 200 obstacles,
+                    the gap widens further: LBKPIECE degrades to nearly 8× the proposed method's length. The main
+                    computational cost of the homotopic approach is the Newton-Raphson corrector steps, which scale
+                    with the complexity of the repulsion field and therefore with the number of obstacles.
+                </p>
+            </div>
+
+<a href="article-homotopy.html" class="callout-link">
+<div>
+<div class="callout-title" data-lang-content="es">Leer el artículo completo</div>
+<div class="callout-title" data-lang-content="en">Read the full article</div>
+<div class="callout-sub" data-lang-content="es">Resumen, aportaciones y enlace a la revista →</div>
+<div class="callout-sub" data-lang-content="en">Abstract, contributions, and journal link →</div>
+</div>
+<span class="arrow">→</span>
+</a>
+
+<a href="mpc-homotopy.html" class="callout-link">
+<div>
+<div class="callout-title" data-lang-content="es">La homotopía en línea: guía de un MPC</div>
+<div class="callout-title" data-lang-content="en">Homotopy online: guiding an MPC</div>
+<div class="callout-sub" data-lang-content="es">El mismo método, trazado mientras el carro se mueve, y probado en un vehículo real →</div>
+<div class="callout-sub" data-lang-content="en">The same method, traced while the car moves, and tested on a real vehicle →</div>
+</div>
+<span class="arrow">→</span>
+</a>
+
+</div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span data-lang-content="es">&copy; 2026 Yuban Martinez. Hecho con dedicación en Zacatecas, México.</span>
+            <span data-lang-content="en">&copy; 2026 Yuban Martinez. Made with care in Zacatecas, Mexico.</span>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

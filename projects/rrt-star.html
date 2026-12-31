@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificación de Movimientos con RRT* | Yuban Martinez</title>
+    <meta name="description" content="Implementación de RRT* para planificación de movimientos de robots móviles en entornos con obstáculos.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">YM</span>
+                <span class="brand-name">Yuban Martinez</span>
+            </a>
+
+            <nav class="header-right">
+                <ul class="header-nav" id="header-nav">
+                    <li><a href="../index.html#perfil"><span data-lang-content="es">Perfil</span><span data-lang-content="en">Profile</span></a></li>
+                    <li><a href="../index.html#experiencia"><span data-lang-content="es">Experiencia</span><span data-lang-content="en">Experience</span></a></li>
+                    <li><a href="../index.html#proyectos"><span data-lang-content="es">Proyectos</span><span data-lang-content="en">Projects</span></a></li>
+                    <li><a href="../index.html#reconocimientos"><span data-lang-content="es">Reconocimientos</span><span data-lang-content="en">Recognition</span></a></li>
+                    <li><a href="../index.html#contacto"><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></a></li>
+                </ul>
+
+                <div class="controls">
+                    <div class="header-left">
+                        <a href="https://github.com/YubanMV" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a class="cv-link-dynamic" data-base="../" href="../assets/docs/cv-es.pdf" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-alt"></i></a>
+                        <a href="mailto:yuban.vasquez@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <div class="language-switch">
+                        <button id="btn-es" class="language-btn">ES</button>
+                        <button id="btn-en" class="language-btn">EN</button>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-switch-button" aria-label="Cambiar tema">
+                        <span class="slider"><i id="theme-icon" class="fas fa-sun"></i></span>
+                    </button>
+
+                    <button id="nav-toggle" class="nav-toggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="wrap">
+                <a href="../index.html#proyectos" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-lang-content="es">Volver a proyectos</span>
+                    <span data-lang-content="en">Back to projects</span>
+                </a>
+
+                <div style="margin-top:1.4rem;">
+                    <span class="status-pill" data-lang-content="es">Simulación</span>
+                    <span class="status-pill" data-lang-content="en">Simulation</span>
+                </div>
+
+                <h1 data-lang-content="es">Planificación de Movimientos con RRT*</h1>
+                <h1 data-lang-content="en">Motion Planning Simulation with RRT*</h1>
+
+                <p class="lede" data-lang-content="es">
+                    Implementación de RRT* (Rapidly-exploring Random Trees) para la planificación de movimientos de robots
+                    móviles, usada como línea base de muestreo frente a los planificadores basados en continuación
+                    homotópica que desarrollé después.
+                </p>
+                <p class="lede" data-lang-content="en">
+                    Implementation of RRT* (Rapidly-exploring Random Trees) for mobile robot motion planning, used as a
+                    sampling-based baseline against the homotopy continuation planners I developed afterward.
+                </p>
+
+                <div class="tag-row">
+                    <span class="tag">Sampling-based</span>
+                    <span class="tag">OMPL</span>
+                    <span class="tag">Python</span>
+                </div>
+
+                <div class="project-meta">
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Rol</span>
+                        <span class="meta-label" data-lang-content="en">Role</span>
+                        <span class="meta-value" data-lang-content="es">Proyecto individual</span>
+                        <span class="meta-value" data-lang-content="en">Individual project</span>
+                    </div>
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Tipo</span>
+                        <span class="meta-label" data-lang-content="en">Type</span>
+                        <span class="meta-value" data-lang-content="es">Planificación basada en muestreo</span>
+                        <span class="meta-value" data-lang-content="en">Sampling-based planning</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="project-body wrap">
+            <div>
+                <h2 data-lang-content="es">Un árbol que crece hacia la meta</h2>
+                <h2 data-lang-content="en">A tree that grows toward the goal</h2>
+                <p data-lang-content="es">
+                    RRT* construye incrementalmente un árbol de configuraciones factibles a partir de muestreo aleatorio
+                    del espacio de estados, y refina el árbol mediante un paso de "rewiring" que reconecta nodos cercanos
+                    cuando encuentra un camino de menor costo, garantizando optimalidad asintótica a medida que aumenta el
+                    número de muestras. Implementé el algoritmo para un robot de tracción diferencial con distancia de
+                    seguridad respecto a los obstáculos, y lo usé como referencia geométrica para comparar contra
+                    planificadores basados en homotopía sobre el mismo espacio de configuración Reeds-Shepp, evaluando
+                    tiempo de cómputo y longitud total del camino con la librería OMPL.
+                </p>
+                <p data-lang-content="en">
+                    RRT* incrementally builds a tree of feasible configurations from random sampling of the state space,
+                    refining the tree with a rewiring step that reconnects nearby nodes whenever a lower-cost path is
+                    found, guaranteeing asymptotic optimality as the number of samples grows. I implemented the algorithm
+                    for a differential-drive robot with a safety margin around obstacles, and used it as a geometric
+                    reference to benchmark against homotopy-based planners over the same Reeds-Shepp configuration space,
+                    evaluating computation time and total path length with the OMPL library.
+                </p>
+                <div class="figure-block">
+                    <img src="../assets/projects/rrt/img2.png" alt="Implementación en Python de la clase RRTStar">
+                    <p class="figure-caption" data-lang-content="es">Núcleo de la implementación: muestreo aleatorio libre de colisión y verificación de colisión contra polígonos obstáculo, con un margen de seguridad configurable.</p>
+                    <p class="figure-caption" data-lang-content="en">Core of the implementation: collision-free random sampling and collision checking against polygon obstacles, with a configurable safety margin.</p>
+                </div>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">El mismo planificador, dos entornos distintos</h2>
+                <h2 data-lang-content="en">The same planner, two different environments</h2>
+                <p data-lang-content="es">
+                    Probé el planificador contra distintas distribuciones de obstáculos poligonales para verificar que el
+                    árbol encuentra un camino factible de forma consistente, independientemente de la geometría del
+                    entorno:
+                </p>
+                <p data-lang-content="en">
+                    I tested the planner against different polygonal obstacle layouts to verify that the tree
+                    consistently finds a feasible path, regardless of the environment's geometry:
+                </p>
+                <div class="figure-block figure-pair">
+                    <div>
+                        <img src="../assets/projects/rrt/rrtStar.png" alt="Árbol RRT* y camino final en un entorno con obstáculos convexos">
+                        <p class="figure-caption" data-lang-content="es">Árbol explorado (verde) y camino final (rojo) en un entorno con obstáculos convexos y una figura en forma de casa.</p>
+                        <p class="figure-caption" data-lang-content="en">Explored tree (green) and final path (red) in an environment with convex obstacles and a house-shaped figure.</p>
+                    </div>
+                    <div>
+                        <img src="../assets/projects/rrt/img3.png" alt="Árbol RRT* y camino final en un entorno con un pasillo en forma de S">
+                        <p class="figure-caption" data-lang-content="es">Un segundo entorno con un pasillo en forma de S: el árbol debe rodear la geometría cóncava para llegar al punto de arranque.</p>
+                        <p class="figure-caption" data-lang-content="en">A second environment with an S-shaped corridor: the tree has to route around the concave geometry to reach the start point.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Puntos clave</h2>
+                <h2 data-lang-content="en">Key points</h2>
+                <ul>
+                    <li data-lang-content="es">Completo probabilísticamente, pero no determinista: distintas corridas producen distintos caminos.</li>
+                    <li data-lang-content="en">Probabilistically complete, but not deterministic: different runs yield different paths.</li>
+
+                    <li data-lang-content="es">Sirvió como punto de comparación de tiempo de cómputo y longitud de camino frente al método homotópico.</li>
+                    <li data-lang-content="en">Served as a computation-time and path-length comparison point against the homotopy-based method.</li>
+
+                    <li data-lang-content="es">Evaluado con la librería OMPL sobre el mismo espacio de configuración Reeds-Shepp.</li>
+                    <li data-lang-content="en">Evaluated with the OMPL library over the same Reeds-Shepp configuration space.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span data-lang-content="es">&copy; 2026 Yuban Martinez. Hecho con dedicación en Zacatecas, México.</span>
+            <span data-lang-content="en">&copy; 2026 Yuban Martinez. Made with care in Zacatecas, Mexico.</span>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

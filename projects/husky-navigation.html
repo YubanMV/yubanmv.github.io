@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navegación Autónoma para Robot Skid-Steer (Husky) | Yuban Martinez</title>
+    <meta name="description" content="Stack completo de autonomía en ROS 2 para un Clearpath Husky A200: control propio, SLAM, Nav2 y exploración por fronteras.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">YM</span>
+                <span class="brand-name">Yuban Martinez</span>
+            </a>
+
+            <nav class="header-right">
+                <ul class="header-nav" id="header-nav">
+                    <li><a href="../index.html#perfil"><span data-lang-content="es">Perfil</span><span data-lang-content="en">Profile</span></a></li>
+                    <li><a href="../index.html#experiencia"><span data-lang-content="es">Experiencia</span><span data-lang-content="en">Experience</span></a></li>
+                    <li><a href="../index.html#proyectos"><span data-lang-content="es">Proyectos</span><span data-lang-content="en">Projects</span></a></li>
+                    <li><a href="../index.html#reconocimientos"><span data-lang-content="es">Reconocimientos</span><span data-lang-content="en">Recognition</span></a></li>
+                    <li><a href="../index.html#contacto"><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></a></li>
+                </ul>
+
+                <div class="controls">
+                    <div class="header-left">
+                        <a href="https://github.com/YubanMV" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a class="cv-link-dynamic" data-base="../" href="../assets/docs/cv-es.pdf" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-alt"></i></a>
+                        <a href="mailto:yuban.vasquez@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <div class="language-switch">
+                        <button id="btn-es" class="language-btn">ES</button>
+                        <button id="btn-en" class="language-btn">EN</button>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-switch-button" aria-label="Cambiar tema">
+                        <span class="slider"><i id="theme-icon" class="fas fa-sun"></i></span>
+                    </button>
+
+                    <button id="nav-toggle" class="nav-toggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="wrap">
+                <a href="../index.html#proyectos" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-lang-content="es">Volver a proyectos</span>
+                    <span data-lang-content="en">Back to projects</span>
+                </a>
+
+                <div style="margin-top:1.4rem;">
+                    <span class="status-pill" data-lang-content="es">Simulación · ROS 2 / Gazebo</span>
+                    <span class="status-pill" data-lang-content="en">Simulation · ROS 2 / Gazebo</span>
+                </div>
+
+                <h1 data-lang-content="es">Navegación Autónoma para un Robot Skid-Steer (Husky A200)</h1>
+                <h1 data-lang-content="en">Autonomous Navigation Stack for a Skid-Steer Mobile Robot</h1>
+
+                <p class="lede" data-lang-content="es">
+                    Implementación de un stack completo de autonomía en ROS 2 para un Clearpath Husky A200 en simulación:
+                    seguimiento de trayectorias con un controlador propio basado en la ley de Kanayama (1990) con horizonte
+                    de pure pursuit, SLAM Toolbox para mapeo y localización, Nav2 restringido a la planificación global, y
+                    explore_lite para exploración autónoma por fronteras en entornos desconocidos.
+                </p>
+                <p class="lede" data-lang-content="en">
+                    A complete ROS 2 autonomy stack for a Clearpath Husky A200 in simulation: trajectory tracking with a
+                    custom controller based on the Kanayama (1990) control law with a pure-pursuit lookahead, SLAM Toolbox
+                    for mapping and localization, Nav2 restricted to global planning, and explore_lite for autonomous
+                    frontier-based exploration of unknown environments.
+                </p>
+
+                <div class="tag-row">
+                    <span class="tag">ROS 2</span>
+                    <span class="tag">SLAM Toolbox</span>
+                    <span class="tag">Nav2</span>
+                    <span class="tag">explore_lite</span>
+                    <span class="tag">Gazebo</span>
+                </div>
+
+                <div class="project-meta">
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Rol</span>
+                        <span class="meta-label" data-lang-content="en">Role</span>
+                        <span class="meta-value" data-lang-content="es">Proyecto individual</span>
+                        <span class="meta-value" data-lang-content="en">Individual project</span>
+                    </div>
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Periodo</span>
+                        <span class="meta-label" data-lang-content="en">Period</span>
+                        <span class="meta-value">2026</span>
+                    </div>
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Plataforma</span>
+                        <span class="meta-label" data-lang-content="en">Platform</span>
+                        <span class="meta-value">Clearpath Husky A200 (Gazebo Ignition)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="project-body wrap">
+            <div>
+                <h2 data-lang-content="es">Cómo sigue una trayectoria: la ley de Kanayama</h2>
+                <h2 data-lang-content="en">How it tracks a trajectory: the Kanayama law</h2>
+
+                <p data-lang-content="es">
+                    El Husky A200 es un robot de tracción diferencial cuyo movimiento se describe con el modelo cinemático
+                    de uniciclo <em>(x, y, θ)</em>. Implementé un controlador propio basado en la ley de Kanayama: el error
+                    de posición en el marco del mundo se rota al marco del cuerpo del robot (error hacia adelante, error
+                    lateral y error de orientación), lo que hace que las ganancias sean físicamente interpretables y
+                    permite demostrar estabilidad asintótica mediante una función de Lyapunov. Cuando la referencia es casi
+                    estacionaria, el controlador conmuta a un regulador proporcional independiente para el acomodo final.
+                </p>
+                <p data-lang-content="en">
+                    The Husky A200 is a differential-drive robot whose motion is described by the unicycle kinematic model
+                    <em>(x, y, θ)</em>. I implemented a custom controller based on the Kanayama control law: the
+                    world-frame position error is rotated into the robot's body frame (forward, lateral, and heading
+                    error), which makes the gains physically interpretable and allows asymptotic stability to be proven via
+                    a Lyapunov function. When the reference is nearly stationary, the controller switches to an independent
+                    proportional regulator for the final approach.
+                </p>
+
+                <p data-lang-content="es">
+                    Validé el controlador con dos pruebas en modo ODOM, de dificultad creciente, antes de integrarlo al
+                    resto del stack:
+                </p>
+                <p data-lang-content="en">
+                    I validated the controller with two ODOM-mode tests of increasing difficulty before integrating it
+                    into the rest of the stack:
+                </p>
+
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-frame-wrap">
+                            <iframe src="https://www.youtube-nocookie.com/embed/3wzBevp5350" title="Circular trajectory (constant)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-caption">
+                            <p class="video-label" data-lang-content="es">Prueba 1 — círculo de radio constante.</p>
+                            <p class="video-label" data-lang-content="en">Test 1 — constant-radius circle.</p>
+                            <span data-lang-content="es">Referencia estacionaria (R = 3 m): valida el seguimiento en régimen permanente, con los términos feedforward haciendo casi todo el trabajo.</span>
+                            <span data-lang-content="en">Steady-state reference (R = 3 m): validates tracking in permanent regime, with the feedforward terms doing almost all the work.</span>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-frame-wrap">
+                            <iframe src="https://www.youtube-nocookie.com/embed/b6IAfRltyCs" title="Circular trajectory (variable)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-caption">
+                            <p class="video-label" data-lang-content="es">Prueba 2 — radio y velocidad angular variables.</p>
+                            <p class="video-label" data-lang-content="en">Test 2 — variable radius and angular speed.</p>
+                            <span data-lang-content="es">Referencia espiral no periódica: exige recalcular vr y ωr en cada instante, dejando a la realimentación absorber solo el residuo.</span>
+                            <span data-lang-content="en">Non-periodic spiral reference: forces vr and ωr to be recomputed at every step, leaving feedback to absorb only the residual.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p data-lang-content="es">
+                    Para seguir un camino global de Nav2 (modo PATH), el controlador no persigue el punto más cercano sino
+                    un punto de anticipación (<em>pure pursuit</em>) a lo largo del camino, adaptando la velocidad de
+                    referencia según la curvatura local y la distancia a la meta. Antes de avanzar, un mecanismo de
+                    "alineación" revisa el ángulo de rumbo hacia ese punto: si es demasiado grande, el robot primero gira en
+                    su lugar en vez de intentar avanzar y girar a la vez. La pose del robot se toma de la transformación
+                    <em>map → base_link</em> (no de la odometría cruda), evitando que los saltos del cierre de lazo de SLAM
+                    desestabilicen el seguimiento.
+                </p>
+                <p data-lang-content="en">
+                    To follow a global Nav2 path (PATH mode), the controller does not chase the nearest waypoint but a
+                    lookahead point (<em>pure pursuit</em>) along the path, adapting the reference speed to local curvature
+                    and distance to the goal. Before advancing, an alignment gate checks the bearing angle to that point: if
+                    it is too large, the robot rotates in place first instead of trying to move and turn at once. The robot
+                    pose is taken from the <em>map → base_link</em> transform (not raw odometry), preventing SLAM loop
+                    closure jumps from destabilizing the tracker.
+                </p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">El stack de exploración autónoma</h2>
+                <h2 data-lang-content="en">The autonomous exploration stack</h2>
+                <ul>
+                    <li data-lang-content="es"><strong>SLAM Toolbox</strong> construye el mapa de ocupación y estima la pose mediante scan-matching asíncrono con cierre de lazo.</li>
+                    <li data-lang-content="en"><strong>SLAM Toolbox</strong> builds the occupancy map and estimates pose via asynchronous scan-matching with loop closure.</li>
+
+                    <li data-lang-content="es"><strong>Nav2</strong> se restringe a la planificación global (SmacPlanner2D con <code>allow_unknown</code>) y a los costmaps; su controlador local (DWB) se omite deliberadamente.</li>
+                    <li data-lang-content="en"><strong>Nav2</strong> is restricted to global planning (SmacPlanner2D with <code>allow_unknown</code>) and costmaps; its local controller (DWB) is deliberately bypassed.</li>
+
+                    <li data-lang-content="es"><strong>explore_lite</strong> detecta fronteras entre lo explorado y lo desconocido, y las selecciona según una relación costo-beneficio entre tamaño de frontera y distancia de viaje.</li>
+                    <li data-lang-content="en"><strong>explore_lite</strong> detects frontiers between explored and unknown space, and selects them via a cost-benefit ratio of frontier size to travel distance.</li>
+
+                    <li data-lang-content="es"><strong>Controlador propio</strong> publica directamente en el tópico de velocidad del robot, con verificación de seguridad contra el costmap local antes de comprometerse a un punto de anticipación.</li>
+                    <li data-lang-content="en"><strong>Custom controller</strong> publishes directly to the robot's velocity topic, with a safety check against the local costmap before committing to a lookahead point.</li>
+                </ul>
+
+                <p data-lang-content="es">
+                    Con los tres componentes integrados, el robot explora por completo un entorno desconocido de gran
+                    tamaño en aproximadamente 9 minutos, en dos fases claramente distinguibles: una fase inicial inestable
+                    (2–3 min), donde el mapa aún es incompleto y el explorador cambia de frontera con frecuencia, y una
+                    fase estabilizada (6+ min), con cobertura sistemática y decisiones más consistentes:
+                </p>
+                <p data-lang-content="en">
+                    With all three components integrated, the robot fully explores a large unknown environment in
+                    approximately 9 minutes, in two clearly distinguishable phases: an unstable initial phase (2–3 min),
+                    where the map is still incomplete and the explorer switches frontiers frequently, and a stabilized
+                    phase (6+ min), with systematic coverage and more consistent decisions:
+                </p>
+
+                <div class="video-card">
+                    <div class="video-frame-wrap">
+                        <iframe src="https://www.youtube-nocookie.com/embed/Lq981AlUVZk" title="Autonomous exploration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-caption">
+                        <p class="video-label" data-lang-content="es">Prueba 3 — stack completo: SLAM + Nav2 + explore_lite.</p>
+                        <p class="video-label" data-lang-content="en">Test 3 — full stack: SLAM + Nav2 + explore_lite.</p>
+                        <span data-lang-content="es">Exploración autónoma de principio a fin (9 min): el modo PATH, la alineación y la frenada por curvatura se ponen a prueba todos a la vez.</span>
+                        <span data-lang-content="en">End-to-end autonomous exploration (9 min): PATH mode, the alignment gate, and curvature-based braking are all exercised at once.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <span data-lang-content="es">
+                    Trabajo futuro: extender el sistema a terreno 3D irregular (mapas de elevación, SLAM 3D con LIO-SAM,
+                    análisis de transitabilidad) y reemplazar la ley de Kanayama por un MPC no lineal capaz de imponer
+                    restricciones de pendiente y velocidad conscientes del terreno dentro de un horizonte predictivo —
+                    la misma dirección de control óptimo que exploré en mi
+                    <a href="mpc-homotopy.html">tesis de maestría</a>.
+                </span>
+                <span data-lang-content="en">
+                    Future work: extend the system to 3D uneven terrain (elevation maps, 3D SLAM with LIO-SAM,
+                    traversability analysis) and replace the Kanayama law with a nonlinear MPC that can enforce
+                    terrain-aware slope and velocity constraints within a predictive horizon — the same optimal-control
+                    direction I explored in my <a href="mpc-homotopy.html">master's thesis</a>.
+                </span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span data-lang-content="es">&copy; 2026 Yuban Martinez. Hecho con dedicación en Zacatecas, México.</span>
+            <span data-lang-content="en">&copy; 2026 Yuban Martinez. Made with care in Zacatecas, Mexico.</span>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

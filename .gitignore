@@ -1,0 +1,17 @@
+# --- Privado: nunca se sube ---
+token
+.env
+*.key
+*.pem
+
+# Borradores, CV y tesis de trabajo (lo público ya está en assets/docs/)
+importantes/
+
+# --- Más de 100 MB: GitHub rechaza el push. Va en YouTube ---
+assets/projects/about-me/sobreMi.mp4
+
+# --- Sistema y editor ---
+.DS_Store
+*.swp
+*~
+.vscode/

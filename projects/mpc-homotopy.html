@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPC Guiado por Homotopía | Yuban Martinez</title>
+    <meta name="description" content="Control predictivo no lineal guiado en línea por continuación homotópica para robots tipo carro, probado en un AutoMiny a escala 1:10.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">YM</span>
+                <span class="brand-name">Yuban Martinez</span>
+            </a>
+
+            <nav class="header-right">
+                <ul class="header-nav" id="header-nav">
+                    <li><a href="../index.html#perfil"><span data-lang-content="es">Perfil</span><span data-lang-content="en">Profile</span></a></li>
+                    <li><a href="../index.html#experiencia"><span data-lang-content="es">Experiencia</span><span data-lang-content="en">Experience</span></a></li>
+                    <li><a href="../index.html#proyectos"><span data-lang-content="es">Proyectos</span><span data-lang-content="en">Projects</span></a></li>
+                    <li><a href="../index.html#reconocimientos"><span data-lang-content="es">Reconocimientos</span><span data-lang-content="en">Recognition</span></a></li>
+                    <li><a href="../index.html#contacto"><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></a></li>
+                </ul>
+
+                <div class="controls">
+                    <div class="header-left">
+                        <a href="https://github.com/YubanMV" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a class="cv-link-dynamic" data-base="../" href="../assets/docs/cv-es.pdf" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-alt"></i></a>
+                        <a href="mailto:yuban.vasquez@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <div class="language-switch">
+                        <button id="btn-es" class="language-btn">ES</button>
+                        <button id="btn-en" class="language-btn">EN</button>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-switch-button" aria-label="Cambiar tema">
+                        <span class="slider"><i id="theme-icon" class="fas fa-sun"></i></span>
+                    </button>
+
+                    <button id="nav-toggle" class="nav-toggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+<section class="project-hero">
+<div class="wrap">
+<a href="../index.html#proyectos" class="back-link"><i class="fas fa-arrow-left"></i><span data-lang-content="es">Volver a proyectos</span><span data-lang-content="en">Back to projects</span></a>
+<div style="margin-top:1.4rem;">
+<span class="status-pill status-progress" data-lang-content="es">Tesis de maestría · probado en un vehículo real</span>
+<span class="status-pill status-progress" data-lang-content="en">M.Sc. thesis · tested on a real vehicle</span>
+</div>
+<h1 data-lang-content="es">MPC Guiado por Homotopía para Robots Tipo Carro</h1>
+<h1 data-lang-content="en">Homotopy-Guided MPC for Car-like Robots</h1>
+<p class="lede" data-lang-content="es">Aquí la homotopía no entrega un camino terminado: se traza en línea, solo hasta donde alcanza el horizonte, y le sirve de guía a un control predictivo no lineal (MPC). La homotopía decide por dónde ir; el MPC decide cómo moverse.</p>
+<p class="lede" data-lang-content="en">Here the homotopy does not hand over a finished path: it is traced online, only as far as the horizon reaches, and guides a nonlinear model predictive controller (MPC). The homotopy decides where to go; the MPC decides how to move.</p>
+<div class="tag-row"><span class="tag">MPC no lineal</span><span class="tag">acados</span><span class="tag">CasADi</span><span class="tag">ROS</span><span class="tag">AutoMiny 1:10</span></div>
+<div class="project-meta">
+<div>
+<span class="meta-label" data-lang-content="es">Rol</span>
+<span class="meta-label" data-lang-content="en">Role</span>
+<span class="meta-value" data-lang-content="es">Tesis de maestría, CIMAT</span>
+<span class="meta-value" data-lang-content="en">M.Sc. thesis, CIMAT</span>
+</div>
+<div>
+<span class="meta-label" data-lang-content="es">Periodo</span>
+<span class="meta-label" data-lang-content="en">Period</span>
+<span class="meta-value" data-lang-content="es">2024 – 2026</span>
+<span class="meta-value" data-lang-content="en">2024 – 2026</span>
+</div>
+<div>
+<span class="meta-label" data-lang-content="es">Plataforma</span>
+<span class="meta-label" data-lang-content="en">Platform</span>
+<span class="meta-value" data-lang-content="es">AutoMiny, carro a escala 1:10</span>
+<span class="meta-value" data-lang-content="en">AutoMiny, a 1:10 scale car</span>
+</div>
+</div>
+</div>
+</section>
+
+<div class="project-body wrap">
+<div>
+<h2 data-lang-content="es">En el carro real</h2>
+<h2 data-lang-content="en">On the real car</h2>
+<div class="video-card video-block">
+<div class="video-frame-wrap">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/mpc-homotopy/autominy-real.jpg">
+<source src="../assets/projects/mpc-homotopy/autominy-real.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">AutoMiny y RViz, sincronizados</p>
+<p class="video-label" data-lang-content="en">AutoMiny and RViz, side by side</p>
+<p data-lang-content="es">El carro pasa por una puerta y rodea dos cajas. Los obstáculos son virtuales: el controlador los conoce y aquí están dibujados sobre el video. En verde, la guía de homotopía; en amarillo, lo que predice el MPC; en magenta, el recorrido medido.</p>
+<p data-lang-content="en">The car goes through a doorway and around two boxes. The obstacles are virtual: the controller knows them, and here they are drawn over the footage. Green: the homotopy guide. Yellow: the MPC prediction. Magenta: the measured path. (On-screen labels are in Spanish.)</p>
+</div>
+</div>
+</div>
+
+<div>
+<h2 data-lang-content="es">El problema: un MPC solo ve su horizonte</h2>
+<h2 data-lang-content="en">The problem: an MPC only sees its horizon</h2>
+<p data-lang-content="es">Un MPC predice unos segundos de movimiento y elige el mejor. Si solo mide qué tan lejos está la meta y hay un obstáculo en medio, lo mejor que encuentra es acercarse y detenerse frente a él. Alargar el horizonte ayuda, pero cuesta cómputo.</p>
+<p data-lang-content="en">An MPC predicts a few seconds of motion and picks the best one. If it only measures the distance to the goal and an obstacle is in the way, the best it finds is to drive up to it and stop. A longer horizon helps, but costs computation.</p>
+<p data-lang-content="es">La curva de homotopía ya sabe cómo rodear los obstáculos y se calcula punto por punto, empezando en el robot. Por eso puede servir de guía: en cada ciclo solo se trazan los puntos que el horizonte necesita, y el camino completo nunca existe.</p>
+<p data-lang-content="en">The homotopy curve already knows how to go around the obstacles, and it is computed point by point, starting at the robot. That makes it a good guide: at each cycle only the points the horizon needs are traced, and the full path never exists.</p>
+<div class="video-card video-block">
+<div class="video-frame-wrap" data-lang-content="es">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/mpc-homotopy/tracking-es.jpg">
+<source src="../assets/projects/mpc-homotopy/tracking-es.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-frame-wrap" data-lang-content="en">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/mpc-homotopy/tracking-en.jpg">
+<source src="../assets/projects/mpc-homotopy/tracking-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">La ventana avanza con el carro</p>
+<p class="video-label" data-lang-content="en">The window moves with the car</p>
+<p data-lang-content="es">En rojo, el tramo de la curva trazado en este ciclo; en azul, lo que predice el MPC. La curva completa se dibuja tenue solo como referencia.</p>
+<p data-lang-content="en">In red, the stretch of the curve traced in this cycle; in blue, what the MPC predicts. The full curve is drawn faintly for reference only.</p>
+</div>
+</div>
+</div>
+
+<div>
+<h2 data-lang-content="es">Dos papeles para la misma homotopía</h2>
+<h2 data-lang-content="en">Two roles for the same homotopy</h2>
+<div class="table-scroll">
+<table class="results-table">
+<thead><tr><th></th><th><span data-lang-content="es"><a href="homotopy-trajectory.html">Planificador global</a></span><span data-lang-content="en"><a href="homotopy-trajectory.html">Global planner</a></span></th><th><span data-lang-content="es">Guía en línea (esta página)</span><span data-lang-content="en">Online guide (this page)</span></th></tr></thead>
+<tbody>
+<tr><td><span data-lang-content="es">Cuándo se calcula</span><span data-lang-content="en">When it is computed</span></td><td><span data-lang-content="es">Completa, antes de moverse</span><span data-lang-content="en">In full, before moving</span></td><td><span data-lang-content="es">Por tramos, mientras se mueve</span><span data-lang-content="en">Piece by piece, while moving</span></td></tr>
+<tr><td><span data-lang-content="es">Quién la hace ejecutable</span><span data-lang-content="en">What makes it executable</span></td><td><span data-lang-content="es">Reeds-Shepp + atajos</span><span data-lang-content="en">Reeds-Shepp + shortcuts</span></td><td><span data-lang-content="es">El modelo del vehículo dentro del MPC</span><span data-lang-content="en">The vehicle model inside the MPC</span></td></tr>
+<tr><td><span data-lang-content="es">Qué entrega</span><span data-lang-content="en">What it returns</span></td><td><span data-lang-content="es">Un camino, sin tiempo</span><span data-lang-content="en">A path, without timing</span></td><td><span data-lang-content="es">Comandos de velocidad y dirección</span><span data-lang-content="en">Speed and steering commands</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div>
+<h2 data-lang-content="es">Tres formas de meter la homotopía en el MPC</h2>
+<h2 data-lang-content="en">Three ways to bring the homotopy into the MPC</h2>
+<p data-lang-content="es">En la tesis probé tres formulaciones. Comparten el modelo de bicicleta, los límites del vehículo, la restricción de obstáculos y la maniobra final de estacionamiento. Solo cambia lo que el optimizador sabe de la curva.</p>
+<p data-lang-content="en">In the thesis I tested three formulations. They share the bicycle model, the vehicle limits, the obstacle constraint and the final docking maneuver. Only what the optimizer knows about the curve changes.</p>
+<ul>
+<li data-lang-content="es"><strong>Tracking 2D:</strong> sigue la curva en el plano; el optimizador elige el rumbo.</li>
+<li data-lang-content="en"><strong>Tracking 2D:</strong> follows the curve in the plane; the optimizer chooses the heading.</li>
+<li data-lang-content="es"><strong>Tracking 3D:</strong> la curva trae también el rumbo. Es la que mejor entra al cajón del Mapa 3.</li>
+<li data-lang-content="en"><strong>Tracking 3D:</strong> the curve also carries the heading. It is the best at entering the slot on Map 3.</li>
+<li data-lang-content="es"><strong>Campo:</strong> no se traza ninguna curva; el costo mide directamente si cada pose cumple la ecuación de homotopía.</li>
+<li data-lang-content="en"><strong>Field:</strong> no curve is traced; the cost directly measures whether each pose satisfies the homotopy equation.</li>
+</ul>
+<div class="figure-block">
+<div class="figure-light" data-lang-content="es"><img src="../assets/projects/mpc-homotopy/formulaciones-es.png" alt="Esquema de las tres formulaciones" loading="lazy"></div>
+<div class="figure-light" data-lang-content="en"><img src="../assets/projects/mpc-homotopy/formulaciones-en.png" alt="Diagram of the three formulations" loading="lazy"></div>
+<p class="figure-caption" data-lang-content="es">Qué ocurre fuera del optimizador, qué recibe cada etapa y qué entra al costo en cada formulación.</p>
+<p class="figure-caption" data-lang-content="en">What happens outside the optimizer, what each stage receives, and what enters the cost in each formulation.</p>
+</div>
+<div class="video-card video-block">
+<div class="video-frame-wrap" data-lang-content="es">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/mpc-homotopy/tres-formulaciones-es.jpg">
+<source src="../assets/projects/mpc-homotopy/tres-formulaciones-es.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-frame-wrap" data-lang-content="en">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/mpc-homotopy/tres-formulaciones-en.jpg">
+<source src="../assets/projects/mpc-homotopy/tres-formulaciones-en.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">Las tres en el Mapa 3 (simulación)</p>
+<p class="video-label" data-lang-content="en">All three on Map 3 (simulation)</p>
+<p data-lang-content="es">Cruzan la cuadrícula y se estacionan con la maniobra que decide el optimizador.</p>
+<p data-lang-content="en">They cross the grid and park with whatever maneuver the optimizer decides.</p>
+</div>
+</div>
+<div class="table-scroll">
+<table class="results-table">
+<thead><tr><th><span data-lang-content="es">Longitud del recorrido</span><span data-lang-content="en">Path length</span></th><th><span data-lang-content="es">Mapa 1</span><span data-lang-content="en">Map 1</span></th><th><span data-lang-content="es">Mapa 2</span><span data-lang-content="en">Map 2</span></th><th><span data-lang-content="es">Mapa 3</span><span data-lang-content="en">Map 3</span></th></tr></thead>
+<tbody>
+<tr><td><span data-lang-content="es">Campo</span><span data-lang-content="en">Field</span></td><td>1581</td><td>1162</td><td>2116</td></tr>
+<tr><td>Tracking 2D</td><td>1468</td><td>1169</td><td>1864</td></tr>
+<tr><td>Tracking 3D</td><td>1771</td><td>1083</td><td>1716</td></tr>
+<tr><td><span data-lang-content="es">Planificador global</span><span data-lang-content="en">Global planner</span></td><td>1499</td><td>1023</td><td>1611</td></tr>
+</tbody>
+</table>
+</div>
+<p class="figure-caption" data-lang-content="es">Nueve corridas en simulación, con el mismo modelo para predecir y simular. Todas llegaron a la meta sin choque.</p>
+<p class="figure-caption" data-lang-content="en">Nine simulated runs, with the same model for prediction and simulation. All reached the goal without collision.</p>
+<div class="video-card video-block">
+<div class="video-frame-wrap">
+<video controls muted loop playsinline preload="none" poster="../assets/projects/mpc-homotopy/rviz-autominy.jpg">
+<source src="../assets/projects/mpc-homotopy/rviz-autominy.mp4" type="video/mp4">
+</video>
+</div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">Tracking 3D a escala del AutoMiny</p>
+<p class="video-label" data-lang-content="en">Tracking 3D at AutoMiny scale</p>
+<p data-lang-content="es">La corrida del Mapa 3 escalada y reproducida en RViz. Es una visualización previa a los experimentos, no una simulación física.</p>
+<p data-lang-content="en">The Map 3 run, scaled and replayed in RViz. It is a visualization made before the experiments, not a physics simulation.</p>
+</div>
+</div>
+</div>
+
+<!-- PLANTILLA para otro video del AutoMiny: sacarla de este comentario y pegar el ID de YouTube.
+<div class="video-card video-block">
+<div class="video-frame-wrap video-slot" data-youtube="ID_DEL_VIDEO"></div>
+<div class="video-caption">
+<p class="video-label" data-lang-content="es">Título</p>
+<p class="video-label" data-lang-content="en">Title</p>
+<p data-lang-content="es">Descripción.</p>
+<p data-lang-content="en">Description.</p>
+</div>
+</div>
+-->
+
+<a href="homotopy-trajectory.html" class="callout-link">
+<div>
+<div class="callout-title" data-lang-content="es">La homotopía como planificador global</div>
+<div class="callout-title" data-lang-content="en">Homotopy as a global planner</div>
+<div class="callout-sub" data-lang-content="es">Cómo se arma el sistema de ecuaciones y la comparación con OMPL →</div>
+<div class="callout-sub" data-lang-content="en">How the system of equations is built, and the comparison with OMPL →</div>
+</div>
+<span class="arrow">→</span>
+</a>
+
+</div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span data-lang-content="es">&copy; 2026 Yuban Martinez. Hecho con dedicación en Zacatecas, México.</span>
+            <span data-lang-content="en">&copy; 2026 Yuban Martinez. Made with care in Zacatecas, Mexico.</span>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

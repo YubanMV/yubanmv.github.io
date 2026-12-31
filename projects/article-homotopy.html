@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artículo: Homotopy-based Motion Planning for Car-like Robots | Yuban Martinez</title>
+    <meta name="description" content="Artículo académico: Homotopy-based Motion Planning for Car-like Robots. Computación y Sistemas, IPN, vol. 30, no. 3 (2026).">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">YM</span>
+                <span class="brand-name">Yuban Martinez</span>
+            </a>
+
+            <nav class="header-right">
+                <ul class="header-nav" id="header-nav">
+                    <li><a href="../index.html#perfil"><span data-lang-content="es">Perfil</span><span data-lang-content="en">Profile</span></a></li>
+                    <li><a href="../index.html#experiencia"><span data-lang-content="es">Experiencia</span><span data-lang-content="en">Experience</span></a></li>
+                    <li><a href="../index.html#proyectos"><span data-lang-content="es">Proyectos</span><span data-lang-content="en">Projects</span></a></li>
+                    <li><a href="../index.html#reconocimientos"><span data-lang-content="es">Reconocimientos</span><span data-lang-content="en">Recognition</span></a></li>
+                    <li><a href="../index.html#contacto"><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></a></li>
+                </ul>
+
+                <div class="controls">
+                    <div class="header-left">
+                        <a href="https://github.com/YubanMV" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a class="cv-link-dynamic" data-base="../" href="../assets/docs/cv-es.pdf" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-alt"></i></a>
+                        <a href="mailto:yuban.vasquez@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <div class="language-switch">
+                        <button id="btn-es" class="language-btn">ES</button>
+                        <button id="btn-en" class="language-btn">EN</button>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-switch-button" aria-label="Cambiar tema">
+                        <span class="slider"><i id="theme-icon" class="fas fa-sun"></i></span>
+                    </button>
+
+                    <button id="nav-toggle" class="nav-toggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="wrap">
+                <a href="homotopy-trajectory.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-lang-content="es">Volver al proyecto</span>
+                    <span data-lang-content="en">Back to the project</span>
+                </a>
+
+                <div style="margin-top:1.4rem;">
+                    <span class="status-pill status-published" data-lang-content="es">Publicado · 2026</span>
+                    <span class="status-pill status-published" data-lang-content="en">Published · 2026</span>
+                </div>
+
+                <h1>Homotopy-based Motion Planning for Car-like Robots</h1>
+
+                <p class="lede" data-lang-content="es">
+                    Artículo que presenta el método de continuación homotópica extendido a robots tipo carro, incluyendo
+                    planificación en <em>SE(2)</em>, modelo de colisión de cuerpo rígido, barreras exactas para obstáculos
+                    poligonales y benchmark comparativo contra planificadores basados en muestreo de OMPL.
+                </p>
+                <p class="lede" data-lang-content="en">
+                    Article presenting the homotopy continuation method extended to car-like robots, including planning in
+                    <em>SE(2)</em>, a rigid-body collision model, exact barrier functions for polygonal obstacles, and a
+                    comparative benchmark against OMPL sampling-based planners.
+                </p>
+            </div>
+        </section>
+
+        <div class="project-body wrap">
+            <div class="pub-venue">
+                <div><strong data-lang-content="es">Autores</strong><strong data-lang-content="en">Authors</strong>: Yu'ban Martínez, Israel Becerra, Gerardo Díaz-Arango</div>
+                <div><strong data-lang-content="es">Afiliación</strong><strong data-lang-content="en">Affiliation</strong>: Centro de Investigación en Matemáticas (CIMAT) · Universidad Veracruzana</div>
+                <div><strong data-lang-content="es">Revista</strong><strong data-lang-content="en">Journal</strong>: <a href="https://cys.cic.ipn.mx/index.php/CyS/article/view/6598" target="_blank" rel="noopener">Computación y Sistemas</a>, Instituto Politécnico Nacional — vol. 30, no. 3, 2026</div>
+                <div><strong data-lang-content="es">Ponencia</strong><strong data-lang-content="en">Presentation</strong>: Mexican Conference on Intelligent Robots (MEXCIR), 17–19 <span data-lang-content="es">de junio de 2026, Zacatecas</span><span data-lang-content="en">June 2026, Zacatecas</span></div>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Resumen</h2>
+                <h2 data-lang-content="en">Abstract</h2>
+                <div class="abstract-box" data-lang-content="es">
+                    La planificación de trayectorias para robots tipo carro en entornos con obstáculos es un problema
+                    complejo, pues requiere satisfacer simultáneamente restricciones geométricas y cinemáticas
+                    (no holonómicas). Aunque existen planificadores en la literatura para este escenario, este trabajo
+                    propone una metodología alternativa de dos etapas basada en métodos algebraicos y geométricos. En la
+                    primera etapa, el método de continuación homotópica resuelve el sistema de ecuaciones no lineales que
+                    codifica las restricciones geométricas del vehículo y del entorno, obteniendo una trayectoria inicial
+                    libre de colisiones en el espacio de configuraciones del chasis rígido. En la segunda etapa, un
+                    post-procesamiento conecta y suaviza la trayectoria mediante curvas de Reeds-Shepp, seguido de un
+                    recorte aleatorizado que reduce la longitud total del camino preservando la factibilidad cinemática.
+                    Para validar el enfoque propuesto, se presentan resultados de simulación que comparan el desempeño de
+                    la metodología frente a planificadores geométricos basados en muestreo de la librería OMPL, todos
+                    operando en el mismo espacio de configuración Reeds-Shepp. Las métricas de evaluación se centran en el
+                    tiempo de cómputo y la longitud total del camino, demostrando la factibilidad y competitividad del
+                    método homotópico para problemas de navegación autónoma.
+                </div>
+                <div class="abstract-box" data-lang-content="en">
+                    Path planning for car-like robots in environments with obstacles constitutes a complex problem, as it
+                    requires simultaneously satisfying geometric and kinematic (non-holonomic) constraints. Although there
+                    are planners available in the literature that address this setting, this work proposes an alternative
+                    two-stage planning methodology based on algebraic and geometric methods. In the first stage, the
+                    homotopy continuation method is used to solve the system of nonlinear equations that incorporates the
+                    geometric constraints of the vehicle and the environment, obtaining an initial collision-free
+                    trajectory in the configuration space of the rigid chassis. In the second stage, a post-processing step
+                    applies Reeds-Shepp curves to connect and smooth the trajectory, followed by a randomized shortcutting
+                    pass that reduces total path length while preserving kinematic feasibility. To validate the proposed
+                    approach, simulation results are presented comparing the performance of the methodology against
+                    geometric sampling-based planners from the OMPL library, all operating in the same Reeds-Shepp
+                    configuration space. The evaluation metrics focus on computation time and total path length,
+                    demonstrating the feasibility and competitiveness of the homotopic method for autonomous navigation
+                    problems.
+                </div>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Aportaciones principales</h2>
+                <h2 data-lang-content="en">Main contributions</h2>
+                <ul class="contrib-list">
+                    <li data-lang-content="es"><strong>1. Planificación 3-D en el espacio de configuraciones.</strong> El sistema homotópico se formula directamente en <em>SE(2)</em>, resolviendo posición y orientación de forma simultánea.</li>
+                    <li data-lang-content="en"><strong>1. 3-D configuration-space planning.</strong> The homotopy system is formulated directly in <em>SE(2)</em>, allowing position and orientation to be solved simultaneously.</li>
+
+                    <li data-lang-content="es"><strong>2. Modelo de colisión de cuerpo rígido multipunto.</strong> El footprint del vehículo se aproxima con 7 puntos de referencia que cubren las esquinas y puntos medios del chasis.</li>
+                    <li data-lang-content="en"><strong>2. Multi-point rigid-body collision model.</strong> The vehicle footprint is approximated by 7 reference points covering the chassis corners and key midpoints.</li>
+
+                    <li data-lang-content="es"><strong>3. Funciones de barrera para polígonos convexos.</strong> Una formulación de activación por semiplanos construye barreras exactas para obstáculos poligonales convexos.</li>
+                    <li data-lang-content="en"><strong>3. Convex-polygon obstacle barrier functions.</strong> A half-plane activation formulation constructs exact barrier functions for convex polygonal obstacles.</li>
+
+                    <li data-lang-content="es"><strong>4. Repulsión guiada con signo automático.</strong> Los pesos de repulsión manuales por obstáculo se reemplazan por una función guía única cuyo cero coincide con la meta.</li>
+                    <li data-lang-content="en"><strong>4. Guide-function repulsion with automatic sign assignment.</strong> Per-obstacle manual repulsion weights are replaced by a single guide function whose zero set coincides with the goal.</li>
+
+                    <li data-lang-content="es"><strong>5. Post-procesamiento con Reeds-Shepp y recorte.</strong> La secuencia discreta se conecta con caminos Reeds-Shepp más cortos y se optimiza con recorte aleatorizado.</li>
+                    <li data-lang-content="en"><strong>5. Reeds-Shepp post-processing and shortcutting.</strong> The discrete configuration sequence is connected with shortest Reeds-Shepp paths and refined with randomized shortcutting.</li>
+                </ul>
+            </div>
+
+            <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+                <a href="https://cys.cic.ipn.mx/index.php/CyS/article/view/6598/4335" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fas fa-file-pdf"></i>
+                    <span data-lang-content="es">Leer en Computación y Sistemas</span>
+                    <span data-lang-content="en">Read in Computación y Sistemas</span>
+                </a>
+                <a href="homotopy-trajectory.html" class="btn btn-secondary">
+                    <span data-lang-content="es">Volver al resumen del proyecto</span>
+                    <span data-lang-content="en">Back to project overview</span>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span data-lang-content="es">&copy; 2026 Yuban Martinez. Hecho con dedicación en Zacatecas, México.</span>
+            <span data-lang-content="en">&copy; 2026 Yuban Martinez. Made with care in Zacatecas, Mexico.</span>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

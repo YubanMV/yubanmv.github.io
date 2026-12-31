@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Formación Multiagente Basado en Bearings | Yuban Martinez</title>
+    <meta name="description" content="Control de formación distribuido en 3D para una flota de UAVs usando únicamente mediciones de dirección relativa (bearings).">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">YM</span>
+                <span class="brand-name">Yuban Martinez</span>
+            </a>
+
+            <nav class="header-right">
+                <ul class="header-nav" id="header-nav">
+                    <li><a href="../index.html#perfil"><span data-lang-content="es">Perfil</span><span data-lang-content="en">Profile</span></a></li>
+                    <li><a href="../index.html#experiencia"><span data-lang-content="es">Experiencia</span><span data-lang-content="en">Experience</span></a></li>
+                    <li><a href="../index.html#proyectos"><span data-lang-content="es">Proyectos</span><span data-lang-content="en">Projects</span></a></li>
+                    <li><a href="../index.html#reconocimientos"><span data-lang-content="es">Reconocimientos</span><span data-lang-content="en">Recognition</span></a></li>
+                    <li><a href="../index.html#contacto"><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></a></li>
+                </ul>
+
+                <div class="controls">
+                    <div class="header-left">
+                        <a href="https://github.com/YubanMV" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a class="cv-link-dynamic" data-base="../" href="../assets/docs/cv-es.pdf" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-alt"></i></a>
+                        <a href="mailto:yuban.vasquez@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <div class="language-switch">
+                        <button id="btn-es" class="language-btn">ES</button>
+                        <button id="btn-en" class="language-btn">EN</button>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-switch-button" aria-label="Cambiar tema">
+                        <span class="slider"><i id="theme-icon" class="fas fa-sun"></i></span>
+                    </button>
+
+                    <button id="nav-toggle" class="nav-toggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="wrap">
+                <a href="../index.html#proyectos" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-lang-content="es">Volver a proyectos</span>
+                    <span data-lang-content="en">Back to projects</span>
+                </a>
+
+                <div style="margin-top:1.4rem;">
+                    <span class="status-pill" data-lang-content="es">Simulación · Webots</span>
+                    <span class="status-pill" data-lang-content="en">Simulation · Webots</span>
+                </div>
+
+                <h1 data-lang-content="es">Control de Formación Multiagente Basado en Bearings en Entornos 3D</h1>
+                <h1 data-lang-content="en">Bearing-Based Multi-Agent Formation Control</h1>
+
+                <p class="lede" data-lang-content="es">
+                    Arquitectura distribuida en ROS 2 para una flota de drones que se organiza en una formación
+                    tridimensional: los seguidores se guían únicamente por los vectores de dirección relativa
+                    (<em>bearings</em>) hacia sus vecinos, sin conocimiento absoluto de escala o posición global.
+                </p>
+                <p class="lede" data-lang-content="en">
+                    A distributed ROS 2 architecture for a fleet of drones that organizes itself into a three-dimensional
+                    formation: followers are guided solely by relative direction vectors (<em>bearings</em>) to their
+                    neighbors, with no absolute knowledge of scale or global position.
+                </p>
+
+                <div class="tag-row">
+                    <span class="tag">ROS 2</span>
+                    <span class="tag">Multiagente</span>
+                    <span class="tag">Bearing rigidity</span>
+                    <span class="tag">Webots</span>
+                </div>
+
+                <div class="project-meta">
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Rol</span>
+                        <span class="meta-label" data-lang-content="en">Role</span>
+                        <span class="meta-value" data-lang-content="es">Proyecto individual</span>
+                        <span class="meta-value" data-lang-content="en">Individual project</span>
+                    </div>
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Periodo</span>
+                        <span class="meta-label" data-lang-content="en">Period</span>
+                        <span class="meta-value">2025</span>
+                    </div>
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Simulador</span>
+                        <span class="meta-label" data-lang-content="en">Simulator</span>
+                        <span class="meta-value">Webots + ROS 2 Humble</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="project-body wrap">
+            <div>
+                <h2 data-lang-content="es">Solo direcciones, ninguna posición absoluta</h2>
+                <h2 data-lang-content="en">Only directions, no absolute position</h2>
+
+                <p data-lang-content="es">
+                    Los controladores basados en bearings usan únicamente vectores unitarios de dirección entre agentes,
+                    lo que los hace invariantes a traslaciones y escalas globales — una propiedad muy atractiva para
+                    preservar la forma relativa de una formación sin depender de un sistema de posicionamiento absoluto.
+                    Implementé un nodo <code>BearingsControlNode</code> por cada dron en ROS 2: cada agente se clasifica
+                    como líder o seguidor según un archivo YAML. Los líderes siguen posiciones objetivo fijas con un
+                    control PD clásico, mientras que los seguidores se guían exclusivamente por la geometría relativa
+                    (bearing real vs. bearing deseado) hacia sus vecinos definidos.
+                </p>
+                <p data-lang-content="en">
+                    Bearing-based controllers use only unit direction vectors between agents, which makes them invariant
+                    to translations and global scale — a very attractive property for preserving a formation's relative
+                    shape without relying on an absolute positioning system. I implemented a <code>BearingsControlNode</code>
+                    per drone in ROS 2: each agent is classified as a leader or a follower via a YAML configuration file.
+                    Leaders track fixed target positions with a classic PD controller, while followers are guided
+                    exclusively by the relative geometry (actual vs. desired bearing) toward their defined neighbors.
+                </p>
+
+                <p data-lang-content="es">
+                    La formación objetivo es una estructura cúbica de 8 drones, donde cada vértice conoce solo las
+                    direcciones hacia un subconjunto de vecinos —no sus posiciones—, y aun así el grafo completo converge
+                    a la figura deseada:
+                </p>
+                <p data-lang-content="en">
+                    The target formation is a cubic structure of 8 drones, where each vertex only knows the directions
+                    toward a subset of neighbors —not their positions— and yet the whole graph still converges to the
+                    desired shape:
+                </p>
+                <div class="figure-block">
+                    <img src="../assets/projects/bearings-formation/bearings_formation.png" alt="Formación cúbica objetivo y conexiones entre vecinos">
+                    <p class="figure-caption" data-lang-content="es">Formación cúbica objetivo (8 vértices) y las conexiones de bearing entre vecinos usadas por cada seguidor.</p>
+                    <p class="figure-caption" data-lang-content="en">Target cubic formation (8 vertices) and the bearing connections between neighbors used by each follower.</p>
+                </div>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Tres leyes de control, tres compromisos distintos</h2>
+                <h2 data-lang-content="en">Three control laws, three different trade-offs</h2>
+                <p data-lang-content="es">
+                    Evalué tres leyes de control para los seguidores: <strong>Ley 1</strong> proyecta el error de bearing
+                    sobre el plano ortogonal a la dirección actual; <strong>Ley 2</strong> proyecta directamente el
+                    bearing deseado sin calcular un error explícito; <strong>Ley 3</strong> usa el error directo entre
+                    bearings sin ninguna proyección. Con solo 2 líderes activos (drones 1 y 5) y Ley 1, la formación
+                    converge de forma directa y sin oscilaciones apreciables en el error, pero se observa un
+                    <strong>desfase sistemático</strong> en los ejes <em>y</em>, <em>z</em> respecto a la posición ideal:
+                </p>
+                <p data-lang-content="en">
+                    I evaluated three control laws for the followers: <strong>Law 1</strong> projects the bearing error
+                    onto the plane orthogonal to the current direction; <strong>Law 2</strong> directly projects the
+                    desired bearing without computing an explicit error; <strong>Law 3</strong> uses the direct bearing
+                    error with no projection at all. With only 2 active leaders (drones 1 and 5) and Law 1, the formation
+                    converges directly with no noticeable error oscillation, but a <strong>systematic offset</strong> is
+                    observed on the <em>y</em>, <em>z</em> axes relative to the ideal position:
+                </p>
+                <div class="figure-block figure-pair">
+                    <div>
+                        <img src="../assets/projects/bearings-formation/control_law_1.png" alt="Trayectorias 3D de los 8 drones bajo la Ley 1">
+                        <p class="figure-caption" data-lang-content="es">Trayectorias de los 8 drones convergiendo a la formación bajo la Ley 1.</p>
+                        <p class="figure-caption" data-lang-content="en">Trajectories of the 8 drones converging to the formation under Law 1.</p>
+                    </div>
+                    <div>
+                        <img src="../assets/projects/bearings-formation/errors.png" alt="Convergencia del error de bearings por vecino">
+                        <p class="figure-caption" data-lang-content="es">Error de bearing por cada par de vecinos a lo largo del tiempo: converge a 0 con oscilaciones menores.</p>
+                        <p class="figure-caption" data-lang-content="en">Bearing error for each neighbor pair over time: it converges to 0 with minor oscillations.</p>
+                    </div>
+                </div>
+                <p data-lang-content="es">
+                    La Ley 2 corrige buena parte de ese desfase y produce una alineación más precisa respecto a la
+                    estructura cúbica ideal, a costa de trayectorias algo más largas con un tiempo de convergencia
+                    comparable. La Ley 3, al no proyectar el error, es la formulación más simple mas no la más precisa.
+                </p>
+                <p data-lang-content="en">
+                    Law 2 corrects most of that offset and produces tighter alignment with the ideal cubic structure, at
+                    the cost of somewhat longer trajectories with comparable convergence time. Law 3, by not projecting
+                    the error, is the simplest formulation but not the most precise one.
+                </p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Rigidez, colisiones y reconfiguración</h2>
+                <h2 data-lang-content="en">Rigidity, collisions, and reconfiguration</h2>
+                <ul>
+                    <li data-lang-content="es"><strong>Rigidez por bearings:</strong> estudié cómo el número y la topología de las conexiones entre agentes determinan si la figura objetivo es recuperable de manera única a partir de los bearings.</li>
+                    <li data-lang-content="en"><strong>Bearing rigidity:</strong> studied how the number and topology of inter-agent connections determine whether the target shape is uniquely recoverable from the bearings.</li>
+
+                    <li data-lang-content="es"><strong>Evasión de colisiones:</strong> incorporé campos potenciales artificiales para la evasión reactiva entre agentes.</li>
+                    <li data-lang-content="en"><strong>Collision avoidance:</strong> added artificial potential fields for reactive inter-agent collision avoidance.</li>
+
+                    <li data-lang-content="es"><strong>Reconfiguración dinámica:</strong> un tópico booleano conmuta los objetivos de los líderes (incluyendo un tercer líder, el dron 8), expandiendo la formación cúbica de 3×3×3 a 4×4×4 en tiempo real.</li>
+                    <li data-lang-content="en"><strong>Dynamic reconfiguration:</strong> a boolean topic switches the leaders' targets (including a third leader, drone 8), expanding the cubic formation from 3×3×3 to 4×4×4 in real time.</li>
+
+                    <li data-lang-content="es"><strong>Simulación:</strong> validado en Webots con modelos de DJI Mavic 2 Pro sobre ROS 2 Humble, con posición y velocidad publicadas como sensores GPS/IMU simulados.</li>
+                    <li data-lang-content="en"><strong>Simulation:</strong> validated in Webots with DJI Mavic 2 Pro models over ROS 2 Humble, with position and velocity published as simulated GPS/IMU sensors.</li>
+                </ul>
+
+                <div class="video-card">
+                    <div class="video-frame-wrap">
+                        <video controls preload="metadata" playsinline>
+                            <source src="../assets/projects/bearings-formation/simulation.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-caption">
+                        <p class="video-label" data-lang-content="es">Simulación en Webots</p>
+                        <p class="video-label" data-lang-content="en">Webots simulation</p>
+                        <span data-lang-content="es">Formación basada en bearings en ejecución: convergencia de los 8 drones y reconfiguración de la estructura cúbica.</span>
+                        <span data-lang-content="en">Bearing-based formation running: convergence of the 8 drones and reconfiguration of the cubic structure.</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="../assets/docs/report-bearings-formation.pdf" target="_blank" rel="noopener" class="callout-link">
+                <div>
+                    <div class="callout-title" data-lang-content="es">Leer el reporte completo</div>
+                    <div class="callout-title" data-lang-content="en">Read the full report</div>
+                    <div class="callout-sub" data-lang-content="es">PDF · Control de Formación Multiagente Basado en Bearings en Entornos Tridimensionales (2025)</div>
+                    <div class="callout-sub" data-lang-content="en">PDF · Bearing-Based Multi-Agent Formation Control in 3D Environments (2025)</div>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span data-lang-content="es">&copy; 2026 Yuban Martinez. Hecho con dedicación en Zacatecas, México.</span>
+            <span data-lang-content="en">&copy; 2026 Yuban Martinez. Made with care in Zacatecas, Mexico.</span>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>

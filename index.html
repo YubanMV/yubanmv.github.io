@@ -1,1 +1,412 @@
-Hello World
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuban Martinez | Portafolio</title>
+    <meta name="description" content="Yuban Martinez — Ingeniero en robótica especializado en planificación de movimiento y control de sistemas autónomos no holonómicos.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">YM</span>
+                <span class="brand-name">Yuban Martinez</span>
+            </a>
+
+            <nav class="header-right">
+                <ul class="header-nav" id="header-nav">
+                    <li><a href="#perfil"><span data-lang-content="es">Perfil</span><span data-lang-content="en">Profile</span></a></li>
+                    <li><a href="#experiencia"><span data-lang-content="es">Experiencia</span><span data-lang-content="en">Experience</span></a></li>
+                    <li><a href="#proyectos"><span data-lang-content="es">Proyectos</span><span data-lang-content="en">Projects</span></a></li>
+                    <li><a href="#reconocimientos"><span data-lang-content="es">Reconocimientos</span><span data-lang-content="en">Recognition</span></a></li>
+                    <li><a href="#contacto"><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></a></li>
+                </ul>
+
+                <div class="controls">
+                    <div class="header-left">
+                        <a href="https://github.com/YubanMV" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a class="cv-link-dynamic" data-base="" href="assets/docs/cv-es.pdf" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-alt"></i></a>
+                        <a href="mailto:yuban.vasquez@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <div class="language-switch">
+                        <button id="btn-es" class="language-btn">ES</button>
+                        <button id="btn-en" class="language-btn">EN</button>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-switch-button" aria-label="Cambiar tema">
+                        <span class="slider"><i id="theme-icon" class="fas fa-sun"></i></span>
+                    </button>
+
+                    <button id="nav-toggle" class="nav-toggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="perfil" class="perfil">
+            <div class="wrap perfil-grid">
+                <div class="perfil-texto">
+                    <span class="eyebrow" data-lang-content="es">Ingeniero en Robótica</span>
+                    <span class="eyebrow" data-lang-content="en">Robotics Engineer</span>
+
+                    <h1 data-lang-content="es">Yuban Martinez</h1>
+                    <h1 data-lang-content="en">Yuban Martinez</h1>
+
+                    <p class="subtitle" data-lang-content="es">Maestro en Ciencias con especialidad en Robótica · Centro de Investigación en Matemáticas (CIMAT)</p>
+                    <p class="subtitle" data-lang-content="en">M.Sc. in Robotics · Centro de Investigación en Matemáticas (CIMAT)</p>
+
+                    <p class="lede" data-lang-content="es">
+                        Investigador en robótica con una sólida formación en matemáticas aplicadas, especializado en
+                        <strong>planificación de movimiento</strong> y <strong>control de sistemas autónomos no holonómicos</strong>.
+                        Formulo y resuelvo problemas de control óptimo no lineal en tiempo real, desarrollo solucionadores
+                        numéricos en C++ e integro stacks completos de autonomía en ROS 2.
+                    </p>
+                    <p class="lede" data-lang-content="en">
+                        Robotics researcher with a strong applied mathematics background, specialized in
+                        <strong>optimization-based motion planning</strong> and <strong>control of nonholonomic autonomous systems</strong>.
+                        Experienced in formulating and solving nonlinear optimal control problems in real time, developing
+                        numerical solvers in C++, and integrating complete autonomy stacks in ROS 2.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#proyectos" class="btn btn-primary">
+                            <span data-lang-content="es">Ver proyectos</span>
+                            <span data-lang-content="en">View projects</span>
+                            <i class="fas fa-arrow-down"></i>
+                        </a>
+                        <a class="cv-link-dynamic btn btn-secondary" data-base="" href="assets/docs/cv-es.pdf" target="_blank" rel="noopener">
+                            <i class="fas fa-file-download"></i>
+                            <span data-lang-content="es">Descargar CV</span>
+                            <span data-lang-content="en">Download CV</span>
+                        </a>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-number">CIMAT</div>
+                            <div class="stat-label" data-lang-content="es">Maestría en Robótica (2024–2026)</div>
+                            <div class="stat-label" data-lang-content="en">M.Sc. in Robotics (2024–2026)</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">1</div>
+                            <div class="stat-label" data-lang-content="es">Artículo publicado</div>
+                            <div class="stat-label" data-lang-content="en">Published article</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">6</div>
+                            <div class="stat-label" data-lang-content="es">Proyectos destacados</div>
+                            <div class="stat-label" data-lang-content="en">Featured projects</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="perfil-imagen">
+                    <div class="foto-perfil-wrap">
+                        <img src="assets/profile.jpg" alt="Foto de Yuban Martínez" class="foto-perfil">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="experiencia">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 data-lang-content="es">Formación y experiencia</h2>
+                    <h2 data-lang-content="en">Education &amp; experience</h2>
+                    <p data-lang-content="es">Trayectoria académica y de investigación en robótica, matemáticas aplicadas y visión por computadora.</p>
+                    <p data-lang-content="en">Academic and research background in robotics, applied mathematics, and computer vision.</p>
+                </div>
+
+                <div class="exp-grid">
+                    <div class="exp-card">
+                        <div class="exp-top">
+                            <span class="exp-role" data-lang-content="es">Maestría en Ciencias, especialidad en Robótica</span>
+                            <span class="exp-role" data-lang-content="en">M.Sc. in Robotics</span>
+                            <span class="exp-date">2024 – 2026</span>
+                        </div>
+                        <div class="exp-org">Centro de Investigación en Matemáticas (CIMAT)</div>
+                        <p class="exp-desc" data-lang-content="es">Tesis presentada en 2026: planificación de trayectorias para robots tipo carro mediante continuación homotópica y MPC no lineal. Beca nacional de posgrado SECIHTI.</p>
+                        <p class="exp-desc" data-lang-content="en">Thesis defended in 2026: continuous trajectory planning for car-like robots via homotopy continuation and nonlinear MPC. SECIHTI national graduate scholarship.</p>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-top">
+                            <span class="exp-role" data-lang-content="es">Ingeniería en Mecatrónica y Robótica</span>
+                            <span class="exp-role" data-lang-content="en">B.S. in Mechatronics and Robotics Engineering</span>
+                            <span class="exp-date">2020 – 2024</span>
+                        </div>
+                        <div class="exp-org">Universidad Interamericana</div>
+                        <p class="exp-desc" data-lang-content="es">Tesis: solucionador de propósito general por continuación homotópica para sistemas no lineales (C++).</p>
+                        <p class="exp-desc" data-lang-content="en">Thesis: general-purpose homotopy continuation solver for nonlinear systems (C++).</p>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-top">
+                            <span class="exp-role" data-lang-content="es">Asistente de investigación</span>
+                            <span class="exp-role" data-lang-content="en">Research Assistant</span>
+                            <span class="exp-date">2023 – 2024</span>
+                        </div>
+                        <div class="exp-org">Instituto Nacional de Astrofísica, Óptica y Electrónica (INAOE)</div>
+                        <p class="exp-desc" data-lang-content="es">Framework en C++ para resolver sistemas algebraicos no lineales parametrizados mediante continuación homotópica, con pipelines simbólico-numéricos en GiNaC.</p>
+                        <p class="exp-desc" data-lang-content="en">C++ framework for solving parameterized nonlinear algebraic systems via homotopy continuation, with symbolic-to-numeric pipelines in GiNaC.</p>
+                    </div>
+
+                    <div class="exp-card">
+                        <div class="exp-top">
+                            <span class="exp-role" data-lang-content="es">Practicante en robótica y visión por computadora</span>
+                            <span class="exp-role" data-lang-content="en">Robotics and Computer Vision Intern</span>
+                            <span class="exp-date">Abr. – Jul. 2023</span>
+                        </div>
+                        <div class="exp-org">Mirai Innovation Lab (EMFUTECH), Osaka, Japón</div>
+                        <p class="exp-desc" data-lang-content="es">Dos proyectos: un pipeline de percepción RGB-D para estimación de pose 6D, y por separado, la navegación de un robot móvil para la búsqueda y recuperación autónoma de objetos.</p>
+                        <p class="exp-desc" data-lang-content="en">Two projects: an RGB-D perception pipeline for 6D pose estimation, and separately, mobile robot navigation for autonomous object search and retrieval.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="centered-section">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 data-lang-content="es">Proyectos</h2>
+                    <h2 data-lang-content="en">Projects</h2>
+                    <p data-lang-content="es">Selección de proyectos de investigación y desarrollo en planificación de movimiento, control y robótica autónoma. Haz clic en cualquiera para ver el detalle.</p>
+                    <p data-lang-content="en">A selection of research and development projects in motion planning, control, and autonomous robotics. Click any card for details.</p>
+                </div>
+
+                <div class="proyectos-grid">
+
+                    <!-- MPC guiado por homotopia -->
+<a href="projects/mpc-homotopy.html" class="proyecto-tarjeta" data-images="assets/projects/mpc-homotopy/autominy-real.jpg, assets/projects/mpc-homotopy/rviz-autominy.jpg">
+<div class="proyecto-imagen"><img src="assets/projects/mpc-homotopy/autominy-real.jpg" alt="El AutoMiny siguiendo la guía de homotopía entre obstáculos virtuales"></div>
+<div class="proyecto-cuerpo">
+<span class="status-pill status-progress" data-lang-content="es">Tesis · vehículo real</span>
+<span class="status-pill status-progress" data-lang-content="en">Thesis · real vehicle</span>
+<div class="proyecto-tags"><span class="tag">MPC no lineal</span><span class="tag">acados / CasADi</span><span class="tag">ROS</span></div>
+<h3 data-lang-content="es">MPC Guiado por Homotopía</h3>
+<h3 data-lang-content="en">Homotopy-Guided MPC</h3>
+<p data-lang-content="es">La homotopía se traza en línea y guía a un MPC que genera los comandos del carro. Probado en un AutoMiny a escala 1:10. Incluye videos.</p>
+<p data-lang-content="en">The homotopy is traced online and guides an MPC that generates the car's commands. Tested on a 1:10 scale AutoMiny. Includes videos.</p>
+<span class="proyecto-link"><span data-lang-content="es">Ver proyecto</span><span data-lang-content="en">View project</span> <span class="arrow">→</span></span>
+</div>
+</a>
+
+                    <!-- Planificador global: homotopia + Reeds-Shepp -->
+<a href="projects/homotopy-trajectory.html" class="proyecto-tarjeta" data-images="assets/projects/HPPM/tesis/etapas-mapa1-es.png, assets/projects/HPPM/tesis/mapa3-vs-muestreo-es.png, assets/projects/HPPM/tesis/mapas-es.png">
+<div class="proyecto-imagen"><img src="assets/projects/HPPM/tesis/etapas-mapa1-es.png" alt="Etapas del planificador global por homotopía"></div>
+<div class="proyecto-cuerpo">
+<span class="status-pill status-published" data-lang-content="es">Tesis · artículo publicado</span>
+<span class="status-pill status-published" data-lang-content="en">Thesis · published article</span>
+<div class="proyecto-tags"><span class="tag">SE(2)</span><span class="tag">Reeds-Shepp</span><span class="tag">C++</span></div>
+<h3 data-lang-content="es">Planificación Global por Homotopía y Reeds-Shepp</h3>
+<h3 data-lang-content="en">Global Planning with Homotopy and Reeds-Shepp</h3>
+<p data-lang-content="es">Calcula el camino completo de un carro entre obstáculos en 48–66 ms. Resolvió todas las corridas, con caminos más cortos que seis planificadores de OMPL. Incluye videos y el artículo.</p>
+<p data-lang-content="en">Computes the full path of a car among obstacles in 48–66 ms. It solved every run, with shorter paths than six OMPL planners. Includes videos and the article.</p>
+<span class="proyecto-link"><span data-lang-content="es">Ver proyecto</span><span data-lang-content="en">View project</span> <span class="arrow">→</span></span>
+</div>
+</a>
+
+                    <!-- Husky autonomous navigation -->
+                    <a href="projects/husky-navigation.html" class="proyecto-tarjeta">
+                        <div class="proyecto-imagen">
+                            <i class="fas fa-satellite-dish placeholder-icon"></i>
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <span class="status-pill" data-lang-content="es">Simulación · ROS 2</span>
+                            <span class="status-pill" data-lang-content="en">Simulation · ROS 2</span>
+                            <div class="proyecto-tags">
+                                <span class="tag">SLAM</span>
+                                <span class="tag">Nav2</span>
+                                <span class="tag">Exploración</span>
+                            </div>
+                            <h3 data-lang-content="es">Navegación Autónoma para Robot Skid-Steer (Husky)</h3>
+                            <h3 data-lang-content="en">Autonomous Navigation Stack for a Skid-Steer Robot (Husky)</h3>
+                            <p data-lang-content="es">Stack completo de autonomía en ROS 2 para un Clearpath Husky A200: control de seguimiento propio, SLAM Toolbox, Nav2 y exploración por fronteras. Incluye videos.</p>
+                            <p data-lang-content="en">Complete ROS 2 autonomy stack for a Clearpath Husky A200: custom tracking controller, SLAM Toolbox, Nav2, and frontier-based exploration. Includes videos.</p>
+                            <span class="proyecto-link"><span data-lang-content="es">Ver proyecto</span><span data-lang-content="en">View project</span> <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+
+                    <!-- Bearings formation control -->
+                    <a href="projects/bearings-formation.html" class="proyecto-tarjeta"
+                        data-images="assets/projects/bearings-formation/bearings_formation.png, assets/projects/bearings-formation/control_law_1.png, assets/projects/bearings-formation/errors.png">
+                        <div class="proyecto-imagen">
+                            <img src="assets/projects/bearings-formation/bearings_formation.png" alt="Bearing-based formation control">
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <span class="status-pill" data-lang-content="es">Simulación · Webots</span>
+                            <span class="status-pill" data-lang-content="en">Simulation · Webots</span>
+                            <div class="proyecto-tags">
+                                <span class="tag">Multiagente</span>
+                                <span class="tag">ROS 2</span>
+                            </div>
+                            <h3 data-lang-content="es">Control de Formación Multiagente Basado en Bearings</h3>
+                            <h3 data-lang-content="en">Bearing-Based Multi-Agent Formation Control</h3>
+                            <p data-lang-content="es">Control de formación distribuido para una flota de UAVs en 3D usando únicamente mediciones de dirección relativa, con estructura líder-seguidor y evasión reactiva de colisiones.</p>
+                            <p data-lang-content="en">Distributed formation control for a fleet of UAVs in 3D using only relative bearing measurements, with a leader-follower structure and reactive collision avoidance.</p>
+                            <span class="proyecto-link"><span data-lang-content="es">Ver proyecto</span><span data-lang-content="en">View project</span> <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+
+                    <!-- RRT* -->
+                    <a href="projects/rrt-star.html" class="proyecto-tarjeta"
+                        data-images="assets/projects/rrt/rrtStar.png, assets/projects/rrt/img2.png, assets/projects/rrt/img3.png">
+                        <div class="proyecto-imagen">
+                            <img src="assets/projects/rrt/rrtStar.png" alt="Motion Planning Simulation with RRT*">
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <span class="status-pill" data-lang-content="es">Simulación</span>
+                            <span class="status-pill" data-lang-content="en">Simulation</span>
+                            <div class="proyecto-tags">
+                                <span class="tag">Sampling-based</span>
+                                <span class="tag">OMPL</span>
+                            </div>
+                            <h3 data-lang-content="es">Planificación de Movimientos con RRT*</h3>
+                            <h3 data-lang-content="en">Motion Planning Simulation with RRT*</h3>
+                            <p data-lang-content="es">Implementación de RRT* (Rapidly-exploring Random Trees) para robots móviles, generando trayectorias optimizadas en entornos con obstáculos.</p>
+                            <p data-lang-content="en">Implementation of RRT* (Rapidly-exploring Random Trees) for mobile robots, generating optimized trajectories in environments with obstacles.</p>
+                            <span class="proyecto-link"><span data-lang-content="es">Ver proyecto</span><span data-lang-content="en">View project</span> <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+
+                    <!-- HCM++ (undergrad thesis) -->
+                    <a href="projects/hcm-solver.html" class="proyecto-tarjeta"
+                        data-images="assets/projects/hcm-solver/deformation-tracking.png, assets/projects/hcm-solver/output-path-plot.png, assets/projects/hcm-solver/chuas-circuit-schematic.png">
+                        <div class="proyecto-imagen">
+                            <img src="assets/projects/hcm-solver/deformation-tracking.png" alt="HCM++ deformation tracking">
+                        </div>
+                        <div class="proyecto-cuerpo">
+                            <span class="status-pill" data-lang-content="es">Tesis de licenciatura</span>
+                            <span class="status-pill" data-lang-content="en">Undergraduate thesis</span>
+                            <div class="proyecto-tags">
+                                <span class="tag">C++</span>
+                                <span class="tag">GiNaC</span>
+                            </div>
+                            <h3 data-lang-content="es">HCM++: Continuación Homotópica de Propósito General</h3>
+                            <h3 data-lang-content="en">HCM++: General-Purpose Homotopy Continuation Engine</h3>
+                            <p data-lang-content="es">Motor en C++ que resuelve sistemas no lineales con múltiples soluciones —incluidas soluciones complejas— sin una estimación inicial cercana, validado contra circuitos no lineales reales.</p>
+                            <p data-lang-content="en">A C++ engine that solves nonlinear systems with multiple solutions —including complex ones— without a close initial guess, validated against real nonlinear circuits.</p>
+                            <span class="proyecto-link"><span data-lang-content="es">Ver proyecto</span><span data-lang-content="en">View project</span> <span class="arrow">→</span></span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="reconocimientos">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 data-lang-content="es">Reconocimientos y otras experiencias</h2>
+                    <h2 data-lang-content="en">Recognition &amp; other experiences</h2>
+                    <p data-lang-content="es">Además de la investigación, algunas experiencias que también han formado mi manera de trabajar.</p>
+                    <p data-lang-content="en">Beyond research, a few experiences that have also shaped how I work.</p>
+                </div>
+
+                <div class="reco-grid">
+                    <div class="reco-card"
+                        data-images="assets/reconocimientos/mexcir/mexcir2026.jpeg, assets/reconocimientos/mexcir/mexcir2026p3.jpeg, assets/reconocimientos/mexcir/mexcir2026p2.jpeg">
+                        <div class="reco-media">
+                            <img src="assets/reconocimientos/mexcir/mexcir2026.jpeg" alt="Ponencia en MEXCIR 2026, Zacatecas">
+                        </div>
+                        <div class="reco-body">
+                            <span class="reco-tag" data-lang-content="es">Ponencia</span>
+                            <span class="reco-tag" data-lang-content="en">Talk</span>
+                            <h3>2nd Mexican Conference on Intelligent Robots (MEXCIR)</h3>
+                            <p data-lang-content="es">Presenté "Homotopy-based Motion Planning for Car-like Robots" como ponencia oral en Zacatecas, 17–19 de junio de 2026.</p>
+                            <p data-lang-content="en">I presented "Homotopy-based Motion Planning for Car-like Robots" as an oral talk in Zacatecas, June 17–19, 2026.</p>
+                            <a href="projects/homotopy-trajectory.html">
+                                <span data-lang-content="es">Ver el proyecto relacionado</span>
+                                <span data-lang-content="en">See the related project</span>
+                                <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="reco-card">
+                        <a href="https://www.youtube.com/watch?v=eDJdtJWl22o" target="_blank" rel="noopener" class="reco-media">
+                            <img src="https://img.youtube.com/vi/eDJdtJWl22o/hqdefault.jpg" alt="Video sobre el internship en Mirai Innovation Lab, Japón">
+                        </a>
+                        <div class="reco-body">
+                            <span class="reco-tag" data-lang-content="es">Video</span>
+                            <span class="reco-tag" data-lang-content="en">Video</span>
+                            <h3 data-lang-content="es">Internship en Mirai Innovation Lab, Osaka</h3>
+                            <h3 data-lang-content="en">Internship at Mirai Innovation Lab, Osaka</h3>
+                            <p data-lang-content="es">Un video donde platico sobre los dos proyectos en los que trabajé durante la estancia en Japón: percepción RGB-D para pose 6D, y navegación autónoma para búsqueda y recuperación de objetos.</p>
+                            <p data-lang-content="en">A video where I talk about the two projects I worked on during my time in Japan: RGB-D perception for 6D pose, and autonomous navigation for object search and retrieval.</p>
+                            <a href="https://www.youtube.com/watch?v=eDJdtJWl22o" target="_blank" rel="noopener">
+                                <span data-lang-content="es">Ver video</span>
+                                <span data-lang-content="en">Watch video</span>
+                                <span class="arrow">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="reco-card" data-lang-content="es">
+                        <a href="https://youtu.be/OA5YdeaZLt0" target="_blank" rel="noopener" class="reco-media">
+                            <img src="assets/projects/about-me/miniatura.jpg" alt="Entrevista con el Instituto Municipal de la Juventud">
+                        </a>
+                        <div class="reco-body">
+                            <span class="reco-tag">Entrevista</span>
+                            <h3>Instituto Municipal de la Juventud</h3>
+                            <p>Entrevista donde platico sobre mi experiencia profesional y mi trayectoria. Disponible solo en español — no cuenta con subtítulos.</p>
+                            <a href="https://youtu.be/OA5YdeaZLt0" target="_blank" rel="noopener">
+                                <span>Ver video</span>
+                                <span class="arrow">→</span>
+                            </a>                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto">
+            <div class="wrap">
+                <div class="contacto-card">
+                    <div>
+                        <h2 data-lang-content="es">Contacto</h2>
+                        <h2 data-lang-content="en">Contact</h2>
+                        <p data-lang-content="es">Puedes escribirme por correo o encontrarme en estas redes.</p>
+                        <p data-lang-content="en">You can email me or find me on these networks.</p>
+                    </div>
+                    <div class="contacto-links">
+                        <a href="mailto:yuban.vasquez@gmail.com" class="btn btn-primary">
+                            <i class="fas fa-envelope"></i>
+                            <span data-lang-content="es">Escríbeme</span>
+                            <span data-lang-content="en">Email me</span>
+                        </a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" class="btn btn-secondary">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="https://orcid.org/0009-0007-0270-6014" target="_blank" rel="noopener" class="btn btn-secondary">
+                            <i class="fab fa-orcid"></i> ORCID
+                        </a>
+                        <a href="https://instagram.com/yubanmv" target="_blank" rel="noopener" class="btn btn-secondary">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span data-lang-content="es">&copy; 2026 Yuban Martinez. Hecho con dedicación en Zacatecas, México.</span>
+            <span data-lang-content="en">&copy; 2026 Yuban Martinez. Made with care in Zacatecas, Mexico.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

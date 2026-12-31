@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HCM++: Continuación Homotópica de Propósito General | Yuban Martinez</title>
+    <meta name="description" content="Motor en C++ para resolver sistemas algebraicos no lineales mediante continuación homotópica, con diferenciación simbólica en GiNaC.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.12.1/css/all.css" crossorigin="anonymous">
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <a href="../index.html" class="brand">
+                <span class="brand-mark">YM</span>
+                <span class="brand-name">Yuban Martinez</span>
+            </a>
+
+            <nav class="header-right">
+                <ul class="header-nav" id="header-nav">
+                    <li><a href="../index.html#perfil"><span data-lang-content="es">Perfil</span><span data-lang-content="en">Profile</span></a></li>
+                    <li><a href="../index.html#experiencia"><span data-lang-content="es">Experiencia</span><span data-lang-content="en">Experience</span></a></li>
+                    <li><a href="../index.html#proyectos"><span data-lang-content="es">Proyectos</span><span data-lang-content="en">Projects</span></a></li>
+                    <li><a href="../index.html#reconocimientos"><span data-lang-content="es">Reconocimientos</span><span data-lang-content="en">Recognition</span></a></li>
+                    <li><a href="../index.html#contacto"><span data-lang-content="es">Contacto</span><span data-lang-content="en">Contact</span></a></li>
+                </ul>
+
+                <div class="controls">
+                    <div class="header-left">
+                        <a href="https://github.com/YubanMV" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://linkedin.com/in/yubanmv" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a class="cv-link-dynamic" data-base="../" href="../assets/docs/cv-es.pdf" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-alt"></i></a>
+                        <a href="mailto:yuban.vasquez@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+
+                    <div class="language-switch">
+                        <button id="btn-es" class="language-btn">ES</button>
+                        <button id="btn-en" class="language-btn">EN</button>
+                    </div>
+
+                    <button id="theme-toggle" class="theme-switch-button" aria-label="Cambiar tema">
+                        <span class="slider"><i id="theme-icon" class="fas fa-sun"></i></span>
+                    </button>
+
+                    <button id="nav-toggle" class="nav-toggle" aria-label="Menú"><i class="fas fa-bars"></i></button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="wrap">
+                <a href="../index.html#proyectos" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-lang-content="es">Volver a proyectos</span>
+                    <span data-lang-content="en">Back to projects</span>
+                </a>
+
+                <div style="margin-top:1.4rem;">
+                    <span class="status-pill" data-lang-content="es">Tesis de licenciatura</span>
+                    <span class="status-pill" data-lang-content="en">Undergraduate thesis</span>
+                </div>
+
+                <h1 data-lang-content="es">HCM++: Continuación Homotópica de Propósito General</h1>
+                <h1 data-lang-content="en">HCM++: General-Purpose Homotopy Continuation Engine</h1>
+
+                <p class="lede" data-lang-content="es">
+                    Un motor en C++ que resuelve sistemas de ecuaciones no lineales con múltiples soluciones —incluidas
+                    soluciones complejas— sin necesitar una estimación inicial cercana, usando diferenciación simbólica
+                    exacta en lugar de aproximaciones numéricas. Fue la base matemática que después extendí a la
+                    planificación de movimiento de robots tipo carro.
+                </p>
+                <p class="lede" data-lang-content="en">
+                    A C++ engine that solves nonlinear systems of equations with multiple solutions — including complex
+                    solutions — without needing a close initial guess, using exact symbolic differentiation instead of
+                    numerical approximations. It became the mathematical foundation I later extended to car-like robot
+                    motion planning.
+                </p>
+
+                <div class="tag-row">
+                    <span class="tag">C++</span>
+                    <span class="tag">GiNaC</span>
+                    <span class="tag">Continuación homotópica</span>
+                    <span class="tag">Cómputo simbólico</span>
+                </div>
+
+                <div class="project-meta">
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Rol</span>
+                        <span class="meta-label" data-lang-content="en">Role</span>
+                        <span class="meta-value" data-lang-content="es">Tesis de licenciatura</span>
+                        <span class="meta-value" data-lang-content="en">Undergraduate thesis</span>
+                    </div>
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Periodo</span>
+                        <span class="meta-label" data-lang-content="en">Period</span>
+                        <span class="meta-value">2020 – 2024</span>
+                    </div>
+                    <div>
+                        <span class="meta-label" data-lang-content="es">Institución</span>
+                        <span class="meta-label" data-lang-content="en">Institution</span>
+                        <span class="meta-value">Universidad Interamericana</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="project-body wrap">
+
+            <div>
+                <h2 data-lang-content="es">¿Por qué construir esto?</h2>
+                <h2 data-lang-content="en">Why build this?</h2>
+                <p data-lang-content="es">
+                    Un sistema de ecuaciones no lineales puede tener cero, una o muchas soluciones. Newton-Raphson
+                    encuentra soluciones locales de forma muy eficiente, pero solo converge si se le da una estimación
+                    inicial razonablemente cercana a una raíz — y no hay forma de saber de antemano cuántas raíces existen
+                    ni dónde están. La mayoría de las herramientas que implementan continuación homotópica para resolver
+                    este problema están escritas en MATLAB o Mathematica: buenas para prototipar, pero limitadas cuando se
+                    necesita integrar el solucionador dentro de un sistema más grande escrito en C++, o exprimir más
+                    rendimiento. Construí HCM++ para cubrir ese hueco: un motor ligero, embebible, sin dependencias de
+                    hardware especializado (a diferencia de las variantes que requieren GPU).
+                </p>
+                <p data-lang-content="en">
+                    A system of nonlinear equations can have zero, one, or many solutions. Newton-Raphson finds local
+                    solutions very efficiently, but it only converges if given a reasonably close initial guess — and there
+                    is no way to know in advance how many roots exist or where they are. Most tools that implement
+                    homotopy continuation to solve this are written in MATLAB or Mathematica: good for prototyping, but
+                    limited when the solver needs to be embedded inside a larger C++ system, or when more performance is
+                    needed. I built HCM++ to fill that gap: a lightweight, embeddable engine with no specialized-hardware
+                    dependencies (unlike GPU-based variants).
+                </p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Cómo se deforma la curva</h2>
+                <h2 data-lang-content="en">How the curve deforms</h2>
+                <p data-lang-content="es">
+                    El punto de partida es la homotopía de Newton: en vez de atacar directamente el sistema objetivo
+                    <em>F(x) = 0</em>, lo embebo en una familia de sistemas
+                    <em>H(x, λ) = λF(x) + (1 − λ)F(x₀) = 0</em>, donde <em>x₀</em> es un punto de arranque arbitrario. En
+                    <em>λ = 0</em> la ecuación se satisface trivialmente en <em>x₀</em>; en <em>λ = 1</em> se recupera el
+                    sistema original. A medida que <em>λ</em> avanza de 0 a 1, la solución se va "deformando"
+                    continuamente desde el punto de arranque hasta una raíz real del sistema.
+                </p>
+                <p data-lang-content="es">
+                    Para recorrer esa curva sin caer en zonas de curvatura muy pronunciada, uso un algoritmo de rastreo
+                    esférico: en cada punto de la curva se coloca una hiperesfera de radio fijo, y la siguiente
+                    intersección de la esfera con la curva se toma como el próximo punto. El resultado es una cadena de
+                    esferas que va "mordiendo" la curva paso a paso hasta llegar a <em>λ = 1</em>:
+                </p>
+                <div class="figure-block">
+                    <img src="../assets/projects/hcm-solver/deformation-tracking.png" alt="Rastreo esférico de la curva de homotopía">
+                    <p class="figure-caption" data-lang-content="es">Rastreo esférico: cada esfera se centra en el punto encontrado y su intersección con la curva define el siguiente punto, hasta cruzar λ = 1.</p>
+                    <p class="figure-caption" data-lang-content="en">Spherical tracking: each sphere is centered on the last found point, and its intersection with the curve defines the next point, until crossing λ = 1.</p>
+                </div>
+                <p data-lang-content="es">
+                    Cada nuevo punto dentro de una esfera se obtiene con un esquema predictor-corrector: un paso predictor
+                    (Euler o extrapolación vectorial) estima hacia dónde avanza la curva, y un paso corrector
+                    (Newton-Raphson o Broyden) refina esa estimación hasta que vuelve a satisfacer <em>H(x, λ) = 0</em>
+                    dentro de la tolerancia. Cuando el corrector converge con <em>λ ≈ 1</em>, ese punto se agrega al
+                    vector de soluciones.
+                </p>
+
+                <p data-lang-content="en">
+                    The starting point is Newton's homotopy: instead of attacking the target system <em>F(x) = 0</em>
+                    directly, I embed it in a family of systems
+                    <em>H(x, λ) = λF(x) + (1 − λ)F(x₀) = 0</em>, where <em>x₀</em> is an arbitrary starting point. At
+                    <em>λ = 0</em> the equation is trivially satisfied at <em>x₀</em>; at <em>λ = 1</em> the original
+                    system is recovered. As <em>λ</em> moves from 0 to 1, the solution continuously "deforms" from the
+                    starting point into an actual root of the system.
+                </p>
+                <p data-lang-content="en">
+                    To traverse that curve without falling into sharp bends, I use a spherical tracking algorithm: at
+                    each point on the curve, a fixed-radius hypersphere is placed, and the sphere's next intersection with
+                    the curve becomes the next point. The result is a chain of spheres that "bites" its way along the
+                    curve step by step until it reaches <em>λ = 1</em>:
+                </p>
+                <p data-lang-content="en">
+                    Each new point within a sphere comes from a predictor-corrector scheme: a predictor step (Euler or
+                    vector extrapolation) estimates where the curve is heading, and a corrector step (Newton-Raphson or
+                    Broyden) refines that estimate until <em>H(x, λ) = 0</em> is satisfied again within tolerance. When
+                    the corrector converges with <em>λ ≈ 1</em>, that point is added to the solution vector.
+                </p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Así lo ejecuta el programa</h2>
+                <h2 data-lang-content="en">How the program executes it</h2>
+                <p data-lang-content="es">
+                    El diagrama de flujo del motor implementa exactamente ese ciclo predictor-corrector: se inicializa con
+                    el punto de arranque y los parámetros de tolerancia, predice, corrige, evalúa si <em>λ ≈ 1</em> y, de
+                    ser así, guarda la solución antes de continuar con la siguiente esfera — hasta alcanzar el número de
+                    soluciones pedido o el límite de iteraciones.
+                </p>
+                <div class="figure-block">
+                    <img src="../assets/projects/hcm-solver/algorithm-flowchart.png" alt="Diagrama de flujo del algoritmo predictor-corrector">
+                    <p class="figure-caption" data-lang-content="es">Ciclo predictor-corrector implementado en el motor: inicialización, predicción, corrección y verificación de convergencia en cada esfera.</p>
+                    <p class="figure-caption" data-lang-content="en">Predictor-corrector loop implemented in the engine: initialization, prediction, correction, and convergence check at each sphere.</p>
+                </div>
+                <p data-lang-content="en">
+                    The engine's flowchart implements exactly that predictor-corrector cycle: it initializes with the
+                    starting point and tolerance parameters, predicts, corrects, checks whether <em>λ ≈ 1</em>, and if so
+                    stores the solution before moving on to the next sphere — until it reaches the requested number of
+                    solutions or the iteration limit.
+                </p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Tan simple como declarar tu sistema</h2>
+                <h2 data-lang-content="en">As simple as declaring your system</h2>
+                <p data-lang-content="es">
+                    Toda la maquinaria anterior queda oculta detrás de una interfaz mínima: el usuario solo declara sus
+                    variables, sus ecuaciones como cadenas de texto, y un punto inicial como matriz de GiNaC. El motor se
+                    encarga de generar los símbolos, construir el Jacobiano simbólicamente y ejecutar el rastreo completo.
+                </p>
+                <div class="figure-block">
+                    <img src="../assets/projects/hcm-solver/input-example.png" alt="Ejemplo de entrada del programa con las 3 variables requeridas">
+                    <p class="figure-caption" data-lang-content="es">Único código que el usuario necesita escribir: variables, ecuaciones y punto inicial.</p>
+                    <p class="figure-caption" data-lang-content="en">The only code the user needs to write: variables, equations, and an initial point.</p>
+                </div>
+                <p data-lang-content="es">
+                    Por dentro, esto usa <strong>GiNaC</strong> para diferenciación simbólica exacta del Jacobiano —a
+                    diferencia de la aproximación numérica de Broyden, que no requiere derivadas explícitas pero pierde
+                    precisión cuando la función es muy no lineal. Tuve que escribir funciones auxiliares
+                    (<code>create_symbols</code>, <code>create_expression</code>, <code>aux_matrix_jaco</code>) para
+                    resolver limitaciones de GiNaC en la creación dinámica de variables y en la re-evaluación del
+                    Jacobiano dentro del ciclo iterativo.
+                </p>
+
+                <p data-lang-content="en">
+                    All the machinery above hides behind a minimal interface: the user only declares variables, equations
+                    as strings, and an initial point as a GiNaC matrix. The engine takes care of generating the symbols,
+                    building the Jacobian symbolically, and running the full tracking process.
+                </p>
+                <p data-lang-content="en">
+                    Internally, this uses <strong>GiNaC</strong> for exact symbolic differentiation of the Jacobian — as
+                    opposed to Broyden's numerical approximation, which doesn't need explicit derivatives but loses
+                    accuracy when the function is highly nonlinear. I had to write auxiliary functions
+                    (<code>create_symbols</code>, <code>create_expression</code>, <code>aux_matrix_jaco</code>) to work
+                    around GiNaC limitations around dynamic variable creation and Jacobian re-evaluation inside the
+                    iterative loop.
+                </p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">El resultado: hasta soluciones complejas</h2>
+                <h2 data-lang-content="en">The result: complex solutions included</h2>
+                <p data-lang-content="es">
+                    Para el sistema de arriba —tres ecuaciones con términos exponenciales, trigonométricos y
+                    polinomiales— el motor encuentra 5 soluciones a partir de un único punto inicial, sin necesidad de
+                    reiniciar con distintas estimaciones. Una de las sorpresas del proyecto: el solucionador también
+                    encuentra soluciones <em>complejas</em> (pares conjugados), algo que la mayoría de los métodos
+                    puramente numéricos no exploran.
+                </p>
+                <div class="figure-block">
+                    <img src="../assets/projects/hcm-solver/output-path-plot.png" alt="Trayectoria 3D de la homotopía con las soluciones encontradas">
+                    <p class="figure-caption" data-lang-content="es">Camino recorrido por la homotopía en el espacio de soluciones; los puntos rojos marcan cada solución encontrada.</p>
+                    <p class="figure-caption" data-lang-content="en">Path traced by the homotopy in solution space; red points mark each solution found.</p>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th><span data-lang-content="es">Solución</span><span data-lang-content="en">Solution</span></th>
+                                <th>x</th>
+                                <th>y</th>
+                                <th>z</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S1</td><td>8.969</td><td>-39.878</td><td>-80.435</td></tr>
+                            <tr><td>S2</td><td>-0.109 − 0.005i</td><td>0.176 + 0.205i</td><td>-2.014 − 0.151i</td></tr>
+                            <tr><td>S3</td><td>0.088 − 0.018i</td><td>-0.041 − 0.227i</td><td>-1.547 + 0.243i</td></tr>
+                            <tr><td>S4</td><td>0.088 + 0.018i</td><td>-0.041 + 0.227i</td><td>-1.547 − 0.243i</td></tr>
+                            <tr><td>S5</td><td>2.223</td><td>-3.135</td><td>-4.950</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="figure-caption" data-lang-content="es">S3 y S4 son conjugados complejos entre sí — un patrón común en sistemas no lineales con simetría.</p>
+                <p class="figure-caption" data-lang-content="en">S3 and S4 are complex conjugates of each other — a common pattern in nonlinear systems with symmetry.</p>
+            </div>
+
+            <div>
+                <h2 data-lang-content="es">Validación con circuitos no lineales reales</h2>
+                <h2 data-lang-content="en">Validation with real nonlinear circuits</h2>
+                <p data-lang-content="es">
+                    Además del caso teórico, comparé el motor contra resultados publicados en la literatura, usando el
+                    mismo punto de arranque y el mismo radio de esfera que cada artículo de referencia. En un circuito con
+                    dos diodos túnel, HCM++ encontró las mismas 9 soluciones que el trabajo de referencia, pero entre
+                    <strong>20 y 39 veces más rápido</strong>.
+                </p>
+                <p data-lang-content="es">
+                    El caso más exigente fue el <strong>circuito de Chua</strong> con cuatro transistores, modelado con
+                    funciones lineales por tramos (PWL) de cinco segmentos para capturar el comportamiento no lineal de
+                    los diodos — un sistema de 4 ecuaciones bastante más duro que el caso teórico:
+                </p>
+                <div class="figure-block">
+                    <img src="../assets/projects/hcm-solver/chuas-circuit-schematic.png" alt="Esquemático del circuito de Chua con 4 transistores">
+                    <p class="figure-caption" data-lang-content="es">Circuito de Chua de 4 variables usado como caso de validación (modelo Ebers-Moll simplificado, PWL de 5 segmentos).</p>
+                    <p class="figure-caption" data-lang-content="en">4-variable Chua's circuit used as a validation case (simplified Ebers-Moll model, 5-segment PWL).</p>
+                </div>
+
+                <div class="table-scroll">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th><span data-lang-content="es">Método</span><span data-lang-content="en">Method</span></th>
+                                <th><span data-lang-content="es">Soluciones</span><span data-lang-content="en">Solutions</span></th>
+                                <th><span data-lang-content="es">Punto inicial</span><span data-lang-content="en">Initial point</span></th>
+                                <th>i<sub>max</sub></th>
+                                <th><span data-lang-content="es">Tiempo</span><span data-lang-content="en">Time</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="row-highlight"><td>HCM++ (a)</td><td>4</td><td>(-7, -1, 8, 1)</td><td>5056</td><td>24.746 s</td></tr>
+                            <tr class="row-highlight"><td>HCM++ (b)</td><td>3</td><td>(0, -7, 0, 0)</td><td>199</td><td>1.642 s</td></tr>
+                            <tr><td><span data-lang-content="es">Referencia (a)</span><span data-lang-content="en">Reference (a)</span></td><td>6</td><td>(-7, -1, 8, 1)</td><td>328</td><td>N/A</td></tr>
+                            <tr><td><span data-lang-content="es">Referencia (b)</span><span data-lang-content="en">Reference (b)</span></td><td>3</td><td>(0, -7, 0, 0)</td><td>215</td><td>N/A</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p data-lang-content="es">
+                    Con el segundo punto de arranque, HCM++ replicó exactamente el resultado de referencia (3 soluciones)
+                    en 1.6 s. Con el primero, en cambio, solo encontró 4 de las 6 soluciones reportadas y necesitó muchas
+                    más iteraciones — evidencia honesta de que el rastreo esférico todavía tiene margen de mejora cuando
+                    la curva de homotopía se vuelve muy irregular. Este tipo de caso límite fue justamente lo que más me
+                    enseñó sobre dónde falla el método.
+                </p>
+                <p data-lang-content="en">
+                    With the second starting point, HCM++ exactly replicated the reference result (3 solutions) in 1.6 s.
+                    With the first, however, it only found 4 of the 6 reported solutions and needed far more iterations —
+                    honest evidence that the spherical tracking still has room to improve when the homotopy curve gets
+                    very irregular. This kind of edge case was exactly what taught me the most about where the method
+                    breaks down.
+                </p>
+            </div>
+
+            <div class="highlight-box">
+                <span data-lang-content="es">
+                    El código fue la base metodológica de mi <a href="homotopy-trajectory.html">planificación de
+                    trayectorias por continuación homotópica</a> en la maestría. Hay un repositorio de GitHub provisional;
+                    si quieres probarlo, escríbeme a
+                    <a href="mailto:yuban.vasquez@gmail.com">yuban.vasquez@gmail.com</a>.
+                </span>
+                <span data-lang-content="en">
+                    This code was the methodological foundation of my M.Sc.
+                    <a href="homotopy-trajectory.html">homotopy continuation trajectory planning</a> work. There's a
+                    provisional GitHub repository; email me at
+                    <a href="mailto:yuban.vasquez@gmail.com">yuban.vasquez@gmail.com</a> if you'd like to try it.
+                </span>
+            </div>
+
+            <a href="../assets/docs/thesis-bsc-hcm-solver.pdf" target="_blank" rel="noopener" class="callout-link">
+                <div>
+                    <div class="callout-title" data-lang-content="es">Leer la tesis completa</div>
+                    <div class="callout-title" data-lang-content="en">Read the full thesis</div>
+                    <div class="callout-sub" data-lang-content="es">PDF · "C++ Tool for the Homotopy Continuation Method" (2024)</div>
+                    <div class="callout-sub" data-lang-content="en">PDF · "C++ Tool for the Homotopy Continuation Method" (2024)</div>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span data-lang-content="es">&copy; 2026 Yuban Martinez. Hecho con dedicación en Zacatecas, México.</span>
+            <span data-lang-content="en">&copy; 2026 Yuban Martinez. Made with care in Zacatecas, Mexico.</span>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+
+</html>
